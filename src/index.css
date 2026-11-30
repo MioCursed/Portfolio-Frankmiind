@@ -5,27 +5,28 @@
   --font-display: "Archivo", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-canvas: #1b1c20;
-  --color-surface: #222329;
-  --color-surface-raised: #282a30;
-  --color-ink: #f5f6f8;
-  --color-muted: #bcbec7;
-  --color-subtle: #969aa5;
-  --color-accent: #ff0095;
+  --color-canvas: #2b302c;
+  --color-surface: #37403b;
+  --color-surface-raised: #456c7b;
+  --color-ink: #fbfbfb;
+  --color-muted: #b9cbd9;
+  --color-subtle: #a7b9cd;
+  --color-accent: #f3e5dc;
+  --color-accent-cool: #456c7b;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 96px;
-    background-color: #1b1c20;
-    color: #f5f6f8;
+    background-color: #2b302c;
+    color: #fbfbfb;
     font-family: var(--font-sans);
   }
 
   @media (max-width: 1023px) {
     html {
-      scroll-padding-top: 24px;
+      scroll-padding-top: 124px;
     }
   }
 
@@ -43,7 +44,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid #f3e5dc;
     outline-offset: 4px;
   }
 }

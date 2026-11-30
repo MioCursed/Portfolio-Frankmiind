@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { VideoProject } from '../data/portfolioData';
 import { buildYoutubeEmbedUrl } from '../utils/portfolioUtils';
 
@@ -57,12 +57,12 @@ export function CinemaModal({
             onClick={(e) => e.stopPropagation()}
             className={`w-full ${
               isVertical ? 'max-w-[430px]' : 'max-w-[1120px]'
-            } bg-[#222329] border border-[rgba(194,201,216,0.43)] rounded-[16px] p-3 sm:p-5 shadow-2xl`}
+            } bg-[#37403b] border border-[rgba(185,203,217,0.28)] rounded-[16px] p-3 sm:p-5 shadow-2xl`}
           >
             <div className="flex items-center justify-between gap-4 pb-3.5 px-1">
               <div className="min-w-0">
-                <p className="text-[12px] sm:text-[13px] text-[#bcbec7] truncate">
-                  <span className="text-[#ff0095] font-semibold">{project.formatBadge}</span>
+                <p className="text-[12px] sm:text-[13px] text-[#b9cbd9] truncate">
+                  <span className="text-[#f3e5dc] font-semibold">{project.formatBadge}</span>
                   <span aria-hidden="true" className="mx-1.5">
                     ·
                   </span>
@@ -78,32 +78,20 @@ export function CinemaModal({
                 </p>
                 <h3
                   id="cinema-modal-title"
-                  className="font-display text-[18px] sm:text-[22px] font-bold text-[#f5f6f8] truncate"
+                  className="font-display text-[18px] sm:text-[22px] font-bold text-[#fbfbfb] truncate"
                 >
                   {project.title}
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2.5 shrink-0">
-                <a
-                  href={project.watchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[42px] text-[13px] font-semibold text-[#d2d4db] hover:text-white border border-[rgba(181,188,201,0.24)] hover:border-white rounded-[9px] transition-colors duration-150 whitespace-nowrap"
-                >
-                  <span>YouTube</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#bcbec7]" aria-hidden="true" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label={closeAriaLabel}
-                  className="w-[42px] h-[42px] rounded-[9px] bg-[#282a30] border border-[rgba(194,201,216,0.43)] hover:border-white text-white grid place-items-center transition-colors duration-150 cursor-pointer"
-                >
-                  <X className="w-5 h-5" aria-hidden="true" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={closeAriaLabel}
+                className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border border-[rgba(185,203,217,0.28)] bg-[#37403b] text-[#fbfbfb] transition-colors duration-150 hover:border-[#f3e5dc] hover:bg-[#456c7b] cursor-pointer"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
             </div>
 
             <div

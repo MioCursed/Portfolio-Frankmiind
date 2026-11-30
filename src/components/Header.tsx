@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Globe } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Locale, PortfolioContent } from '../data/portfolioData';
 
 interface HeaderProps {
@@ -11,7 +11,6 @@ interface HeaderProps {
 
 export function Header({ content, locale, onToggleLocale }: HeaderProps) {
   const [activeSection, setActiveSection] = useState<string>('home');
-  const [spinCount, setSpinCount] = useState<number>(0);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -28,12 +27,16 @@ export function Header({ content, locale, onToggleLocale }: HeaderProps) {
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          .sort(
+            (a, b) =>
+              Math.abs(a.boundingClientRect.top - window.innerHeight * 0.28) -
+              Math.abs(b.boundingClientRect.top - window.innerHeight * 0.28)
+          );
         if (visible.length > 0) {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.2, 0.5] }
+      { rootMargin: '-18% 0px -62% 0px', threshold: [0, 0.1, 0.25] }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -42,94 +45,88 @@ export function Header({ content, locale, onToggleLocale }: HeaderProps) {
 
   const nextLocale: Locale = locale === 'en-US' ? 'pt-BR' : 'en-US';
   const shortCode = locale === 'en-US' ? 'EN' : 'BR';
-
-  const handleLanguageClick = () => {
-    setSpinCount((prev) => prev + 1);
-    onToggleLocale(nextLocale);
-  };
+  const flagSrc = locale === 'en-US' ? '/assets/language-us.png' : '/assets/language-br.png';
 
   return (
-    <header className="bg-[#1b1c20]/95 backdrop-blur-md border-b border-[rgba(181,188,201,0.24)] lg:sticky lg:top-0 z-30">
-      <div className="w-[min(1360px,calc(100%-34px))] sm:w-[min(1360px,calc(100%-72px))] xl:w-[min(1360px,calc(100%-104px))] mx-auto min-h-[76px] lg:h-[83px] py-3.5 lg:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-6 gap-y-3">
+    <header className="sticky top-0 z-30 border-b border-[rgba(185,203,217,0.18)] bg-[#2b302c]/95 backdrop-blur-xl">
+      <div className="mx-auto flex w-[min(1200px,calc(100%-32px))] flex-wrap items-center justify-between gap-x-5 gap-y-3 py-3 sm:w-[min(1200px,calc(100%-64px))] lg:h-[80px] lg:flex-nowrap lg:py-0 xl:w-[min(1200px,calc(100%-96px))]">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#home"
           aria-label="FrankMiind, home"
-          className="font-display text-[26px] sm:text-[29px] font-extrabold tracking-[-0.06em] leading-none text-[#f5f6f8] whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-90"
+          className="font-display text-[26px] sm:text-[29px] font-extrabold tracking-[-0.06em] leading-none text-[#fbfbfb] whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-90"
         >
           {content.brandName}
-          <span className="text-[#ff0095]">.</span>
+          <span className="text-[#f3e5dc]">.</span>
         </a>
 
         {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="Main navigation"
-          className="order-3 lg:order-2 w-full lg:w-auto flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar py-0.5"
+          className="order-3 -mx-1 w-[calc(100%+8px)] snap-x snap-mandatory overflow-x-auto no-scrollbar py-1 lg:order-2 lg:mx-0 lg:w-auto lg:snap-none"
         >
-          {content.navItems.map((item) => {
-            const isActive = activeSection === item.href.slice(1);
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? 'true' : undefined}
-                className={`group relative py-1 text-[15px] sm:text-[16px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
-                  isActive ? 'text-white' : 'text-[#d2d4db] hover:text-white'
-                }`}
-              >
-                <span>{item.label}</span>
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] rounded-full origin-left transition-transform duration-150 ${
-                    isActive
-                      ? 'scale-x-100 bg-[#ff0095]'
-                      : 'scale-x-0 group-hover:scale-x-100 bg-white'
+          <div className="flex items-center gap-5 px-1 sm:gap-7 lg:gap-6">
+            {content.navItems.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`group relative snap-start py-1 text-[14px] font-medium transition-colors duration-200 sm:text-[15px] whitespace-nowrap shrink-0 ${
+                    isActive ? 'text-[#fbfbfb]' : 'text-[#d4dae8] hover:text-[#fbfbfb]'
                   }`}
-                />
-              </a>
-            );
-          })}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] rounded-full origin-left transition-transform duration-200 ${
+                      isActive
+                        ? 'scale-x-100 bg-[#f3e5dc]'
+                        : 'scale-x-0 group-hover:scale-x-100 bg-[#b9cbd9]'
+                    }`}
+                  />
+                </a>
+              );
+            })}
+          </div>
         </nav>
 
-        {/* Zone 3: Language Switcher (Animated Globe + EN/BR) + Primary Contact CTA */}
-        <div className="order-2 lg:order-3 flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="order-2 ml-auto flex shrink-0 items-center gap-2.5 sm:gap-3 lg:order-3">
           <button
             type="button"
-            onClick={handleLanguageClick}
+            onClick={() => onToggleLocale(nextLocale)}
             aria-label={content.languageToggleAriaLabel}
             title={content.languageToggleAriaLabel}
-            className="group inline-flex items-center gap-2 px-3 py-2 min-h-[42px] bg-[#222329] hover:bg-[#282a30] border border-[rgba(194,201,216,0.43)] hover:border-white rounded-[12px] hover:rounded-[18px] text-[13px] font-bold text-[#f5f6f8] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shrink-0 overflow-hidden"
+            className="group inline-flex min-h-[62px] min-w-[54px] flex-col items-center justify-center gap-1 rounded-[14px] border border-[rgba(185,203,217,0.22)] bg-[#37403b]/75 px-2 py-1.5 text-[#fbfbfb] shadow-sm backdrop-blur-md transition-all duration-200 hover:border-[#f3e5dc]/70 hover:bg-[#456c7b]/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3e5dc] cursor-pointer shrink-0"
           >
-            <motion.span
-              animate={
-                prefersReducedMotion
-                  ? undefined
-                  : {
-                      rotate: spinCount * 360,
-                      scale: [1, 1.18, 1],
-                    }
-              }
-              transition={{
-                duration: 0.48,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="w-6 h-6 rounded-full bg-[#1b1c20] border border-[rgba(181,188,201,0.28)] group-hover:border-[#ff0095] grid place-items-center text-[#ff0095] transition-colors duration-200"
-            >
-              <Globe className="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-12" aria-hidden="true" />
-            </motion.span>
-
-            <span className="relative inline-flex items-center justify-center w-[22px] h-5 overflow-hidden font-mono text-[13px] font-bold tracking-tight text-[#f5f6f8]">
+            <span className="relative inline-flex h-3.5 items-center justify-center overflow-hidden font-mono text-[10px] font-bold tracking-[0.16em] text-[#f3e5dc]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={shortCode}
-                  initial={prefersReducedMotion ? { opacity: 1 } : { y: 12, opacity: 0 }}
+                  initial={prefersReducedMotion ? false : { y: 6, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { y: -12, opacity: 0 }}
-                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { y: -6, opacity: 0 }}
+                  transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                   className="block leading-none"
                 >
                   {shortCode}
                 </motion.span>
+              </AnimatePresence>
+            </span>
+            <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-full border border-[rgba(185,203,217,0.24)] bg-[#f3e5dc]/10 shadow-[0_4px_14px_rgba(0,0,0,0.24)] backdrop-blur-md transition-transform duration-200 group-hover:scale-105">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={flagSrc}
+                  src={flagSrc}
+                  alt=""
+                  aria-hidden="true"
+                  initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.18 }}
+                  className="h-full w-full object-contain p-0.5"
+                />
               </AnimatePresence>
             </span>
           </button>
@@ -137,14 +134,14 @@ export function Header({ content, locale, onToggleLocale }: HeaderProps) {
           <a
             href="#contact"
             aria-current={activeSection === 'contact' ? 'true' : undefined}
-            className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-[14px] sm:text-[15px] font-semibold text-white border rounded-[12px] hover:rounded-[18px] hover:border-white hover:bg-[#282a30] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 min-h-[42px] ${
+            className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border px-3.5 py-2.5 text-[13px] font-semibold text-[#fbfbfb] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#f3e5dc] hover:bg-[#456c7b] sm:px-4 sm:text-[14px] whitespace-nowrap shrink-0 ${
               activeSection === 'contact'
-                ? 'border-white bg-[#282a30]'
-                : 'border-[rgba(194,201,216,0.43)]'
+                ? 'border-[#f3e5dc] bg-[#456c7b]'
+                : 'border-[rgba(185,203,217,0.28)]'
             }`}
           >
             <span>{content.headerContactLabel}</span>
-            <ArrowUpRight className="w-4 h-4 text-[#bcbec7]" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 text-[#b9cbd9]" aria-hidden="true" />
           </a>
         </div>
       </div>

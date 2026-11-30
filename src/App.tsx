@@ -31,7 +31,7 @@ export default function App() {
       : null;
 
   return (
-    <div id="top" className="min-h-screen bg-[#1b1c20] text-[#f5f6f8] flex flex-col">
+    <div id="top" className="min-h-screen bg-[#2b302c] text-[#fbfbfb] flex flex-col">
       <Header
         content={content}
         locale={locale}

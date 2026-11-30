@@ -74,7 +74,6 @@ export interface PortfolioContent {
     href: string;
   };
   heroFeaturedBadge: string;
-  heroWatchCta: string;
   headerContactLabel: string;
   languageToggleAriaLabel: string;
   navItems: NavItem[];
@@ -85,14 +84,12 @@ export interface PortfolioContent {
     headline: string;
     summary: string;
     cinemaViewLabel: string;
-    watchOnYoutubeLabel: string;
     highlights: ShortFormHighlight[];
   };
   longFormUI: {
     eyebrow: string;
     heading: string;
     cinemaViewLabel: string;
-    directLinkLabel: string;
   };
   cinemaModalUI: {
     closeAriaLabel: string;
@@ -156,7 +153,6 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
       href: '#contact',
     },
     heroFeaturedBadge: 'Featured Edit',
-    heroWatchCta: 'Watch video',
     headerContactLabel: 'Contact',
     languageToggleAriaLabel: 'Switch language to Portuguese (BR)',
     navItems: [
@@ -179,7 +175,6 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
       summary:
         'Quick cuts, clean subtitles, and sound effects timed to the beat so the video feels natural from the very first second.',
       cinemaViewLabel: 'Cinema view',
-      watchOnYoutubeLabel: 'Watch on YouTube',
       highlights: [
         {
           index: '01',
@@ -205,7 +200,6 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
       eyebrow: 'YouTube Videos',
       heading: 'Long-Form.',
       cinemaViewLabel: 'Cinema view',
-      directLinkLabel: 'Direct link',
     },
     cinemaModalUI: {
       closeAriaLabel: 'Close cinema view',
@@ -325,7 +319,6 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
       href: '#contact',
     },
     heroFeaturedBadge: 'Destaque',
-    heroWatchCta: 'Assistir',
     headerContactLabel: 'Contato',
     languageToggleAriaLabel: 'Mudar idioma para Inglês (EN)',
     navItems: [
@@ -348,7 +341,6 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
       summary:
         'Cortes no tempo certo, legendas limpas e efeitos sonoros bem encaixados pro vídeo fluir bem e prender quem está assistindo.',
       cinemaViewLabel: 'Modo cinema',
-      watchOnYoutubeLabel: 'Ver no YouTube',
       highlights: [
         {
           index: '01',
@@ -374,7 +366,6 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
       eyebrow: 'Vídeos de YouTube',
       heading: 'Vídeos Longos.',
       cinemaViewLabel: 'Modo cinema',
-      directLinkLabel: 'Ver no YouTube',
     },
     cinemaModalUI: {
       closeAriaLabel: 'Fechar modo cinema',
