@@ -21,7 +21,9 @@ test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays &
 
   const kamPlaysProject = findProjectById('long-kamplays');
   assert.ok(kamPlaysProject, 'KamPlays Long-Form project must exist');
-  assert.equal(kamPlaysProject.youtubeId, 'vJFt1ySW4yQ');
+  assert.equal(kamPlaysProject.youtubeId, 'DLqeGHPN4PE');
+  assert.equal(kamPlaysProject.watchUrl, 'https://www.youtube.com/watch?v=DLqeGHPN4PE&t=24s');
+  assert.equal(kamPlaysProject.startSeconds, 24);
   assert.equal(kamPlaysProject.channelName, 'KamPlays');
   assert.equal(kamPlaysProject.aspectRatio, '16:9');
 
@@ -94,6 +96,9 @@ test('buildYoutubeEmbedUrl and buildYoutubeThumbnailUrl generate valid URLs', ()
 
   const autoplayUrl = buildYoutubeEmbedUrl('vJFt1ySW4yQ', true);
   assert.match(autoplayUrl, /autoplay=1/);
+
+  const timestampedUrl = buildYoutubeEmbedUrl('DLqeGHPN4PE', true, 24);
+  assert.match(timestampedUrl, /start=24/);
 
   const thumbUrl = buildYoutubeThumbnailUrl('vJFt1ySW4yQ', 'hqdefault');
   assert.equal(thumbUrl, 'https://i.ytimg.com/vi/vJFt1ySW4yQ/hqdefault.jpg');

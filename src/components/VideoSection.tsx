@@ -79,7 +79,7 @@ function VideoThumbnailPlayer({ project, aspectClassName }: VideoThumbnailPlayer
         </button>
       ) : (
         <iframe
-          src={buildYoutubeEmbedUrl(project.youtubeId, true)}
+          src={buildYoutubeEmbedUrl(project.youtubeId, true, project.startSeconds)}
           title={`${project.formatBadge} — ${project.title}`}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen

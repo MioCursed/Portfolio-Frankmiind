@@ -12,7 +12,11 @@ export function formatBrasiliaTime(date: Date = new Date()): string {
   return BRASILIA_FORMATTER.format(date);
 }
 
-export function buildYoutubeEmbedUrl(youtubeId: string, autoplay: boolean = false): string {
+export function buildYoutubeEmbedUrl(
+  youtubeId: string,
+  autoplay: boolean = false,
+  startSeconds?: number
+): string {
   const cleanId = youtubeId.trim();
   const params = new URLSearchParams({
     rel: '0',
@@ -21,6 +25,9 @@ export function buildYoutubeEmbedUrl(youtubeId: string, autoplay: boolean = fals
     cc_load_policy: '0',
     autoplay: autoplay ? '1' : '0',
   });
+  if (startSeconds !== undefined) {
+    params.set('start', String(startSeconds));
+  }
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(cleanId)}?${params.toString()}`;
 }
 

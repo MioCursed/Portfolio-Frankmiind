@@ -20,6 +20,7 @@ export interface VideoProject {
   youtubeId: string;
   watchUrl: string;
   thumbnailSrc: string;
+  startSeconds?: number;
   note?: string;
 }
 
@@ -231,12 +232,13 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
         aspectRatio: '16:9',
         formatBadge: 'YouTube Video',
         formatDetails: 'Gameplay Edit',
-        title: 'This NEW Roblox Game Looks INSANE!',
+        title: 'Every Era of Roblox Flight Simulators',
         channelName: 'KamPlays',
         channelUrl: 'https://www.youtube.com/@KamPlays',
-        youtubeId: 'vJFt1ySW4yQ',
-        watchUrl: 'https://www.youtube.com/watch?v=vJFt1ySW4yQ',
-        thumbnailSrc: '/assets/hero-kamplays.jpg',
+        youtubeId: 'DLqeGHPN4PE',
+        watchUrl: 'https://www.youtube.com/watch?v=DLqeGHPN4PE&t=24s',
+        thumbnailSrc: '/assets/dlqeghpn4pe-thumb.jpg',
+        startSeconds: 24,
       },
       {
         id: 'long-fleexi',
@@ -256,8 +258,8 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
     about: {
       heading: 'About Me.',
       roleBadge: 'Video Editor',
-      avatarSrc: '/assets/aistudio/niceshirt_15823b31.jpg',
-      avatarAlt: 'Frank (FrankMiind) profile illustration',
+      avatarSrc: '/assets/frankmiind-avatar.jpg',
+      avatarAlt: 'Frank (FrankMiind) portrait',
       bio: "I'm Frank, a video editor focused on YouTube content. I create dynamic edits with clean pacing, smooth flow, and attention to detail.",
       bioExtra:
         "To me, editing goes beyond simple cuts and captions—it's about understanding the creator's vision, learning from feedback, and making every video genuinely enjoyable to watch.",
@@ -399,12 +401,13 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
         aspectRatio: '16:9',
         formatBadge: 'YouTube',
         formatDetails: 'Gameplay Edit',
-        title: 'This NEW Roblox Game Looks INSANE!',
+        title: 'Every Era of Roblox Flight Simulators',
         channelName: 'KamPlays',
         channelUrl: 'https://www.youtube.com/@KamPlays',
-        youtubeId: 'vJFt1ySW4yQ',
-        watchUrl: 'https://www.youtube.com/watch?v=vJFt1ySW4yQ',
-        thumbnailSrc: '/assets/hero-kamplays.jpg',
+        youtubeId: 'DLqeGHPN4PE',
+        watchUrl: 'https://www.youtube.com/watch?v=DLqeGHPN4PE&t=24s',
+        thumbnailSrc: '/assets/dlqeghpn4pe-thumb.jpg',
+        startSeconds: 24,
       },
       {
         id: 'long-fleexi',
@@ -424,7 +427,7 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
     about: {
       heading: 'Sobre mim.',
       roleBadge: 'Editor de Vídeo',
-      avatarSrc: '/assets/aistudio/niceshirt_15823b31.jpg',
+      avatarSrc: '/assets/frankmiind-avatar.jpg',
       avatarAlt: 'Foto de perfil do Frank (FrankMiind)',
       bio: 'Sou o Frank, editor focado em vídeos para o YouTube. Gosto de criar edições com bom ritmo, leitura limpa e atenção aos detalhes.',
       bioExtra:

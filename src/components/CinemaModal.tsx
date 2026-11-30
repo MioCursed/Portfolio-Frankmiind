@@ -112,7 +112,7 @@ export function CinemaModal({
               } rounded-[10px] overflow-hidden bg-black`}
             >
               <iframe
-                src={buildYoutubeEmbedUrl(project.youtubeId, true)}
+                src={buildYoutubeEmbedUrl(project.youtubeId, true, project.startSeconds)}
                 title={`Cinema player — ${project.title}`}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
