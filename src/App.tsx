@@ -7,8 +7,19 @@ import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { CinemaModal } from './components/CinemaModal';
 import { Footer } from './components/Footer';
+import { PortfolioPreview } from './components/PortfolioPreview';
 
 export default function App() {
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+
+  if (currentPath === '/preview') {
+    return <PortfolioPreview />;
+  }
+
+  return <PortfolioHome />;
+}
+
+function PortfolioHome() {
   const [locale, setLocale] = useState<Locale>('en-US');
 
   const [activeCinemaProjectId, setActiveCinemaProjectId] = useState<VideoProject['id'] | null>(

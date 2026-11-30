@@ -252,7 +252,7 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
     about: {
       heading: 'About Me.',
       roleBadge: 'Video Editor',
-      avatarSrc: '/assets/frankmiind-avatar.jpg',
+      avatarSrc: '/assets/frankmiind-profile.jpg',
       avatarAlt: 'Frank (FrankMiind) portrait',
       bio: "I'm Frank, a video editor focused on YouTube content. I create dynamic edits with clean pacing, smooth flow, and attention to detail.",
       bioExtra:
@@ -418,7 +418,7 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
     about: {
       heading: 'Sobre mim.',
       roleBadge: 'Editor de Vídeo',
-      avatarSrc: '/assets/frankmiind-avatar.jpg',
+      avatarSrc: '/assets/frankmiind-profile.jpg',
       avatarAlt: 'Foto de perfil do Frank (FrankMiind)',
       bio: 'Sou o Frank, editor focado em vídeos para o YouTube. Gosto de criar edições com bom ritmo, leitura limpa e atenção aos detalhes.',
       bioExtra:

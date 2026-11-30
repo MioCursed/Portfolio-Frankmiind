@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getPortfolioData, PORTFOLIO_DATA } from '../data/portfolioData';
@@ -8,6 +9,14 @@ import {
   formatBrasiliaTime,
   formatCopyFeedback,
 } from './portfolioUtils';
+
+test('both locales use the requested portrait asset from public assets', () => {
+  const avatarSrc = '/assets/frankmiind-profile.jpg';
+
+  assert.equal(getPortfolioData('en-US').about.avatarSrc, avatarSrc);
+  assert.equal(getPortfolioData('pt-BR').about.avatarSrc, avatarSrc);
+  assert.ok(existsSync(new URL('../../public/assets/frankmiind-profile.jpg', import.meta.url)));
+});
 
 test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays & Fleexi), human-written copy, and removes Mio video', () => {
   assert.equal(PORTFOLIO_DATA.brandName, 'Frank');
