@@ -79,8 +79,8 @@ test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays &
 
   const discord = PORTFOLIO_DATA.contact.channels.find((c) => c.id === 'discord');
   assert.ok(discord);
-  assert.equal(discord.displayValue, 'eig6');
-  assert.equal(discord.copyValue, 'eig6');
+  assert.equal(discord.displayValue, 'frankmiind');
+  assert.equal(discord.copyValue, 'frankmiind');
   assert.equal(discord.href, 'https://discord.com/users/1310385192732463126');
 
   const twitter = PORTFOLIO_DATA.contact.channels.find((c) => c.id === 'twitter');
@@ -132,15 +132,15 @@ test('formatBrasiliaTime formats UTC timestamp into America/Sao_Paulo 24h clock'
 
 test('formatCopyFeedback returns clear accessible status strings in en-US and pt-BR', () => {
   assert.equal(
-    formatCopyFeedback('discord', 'eig6', true, 'en-US'),
-    'Discord username "eig6" copied to clipboard!'
+    formatCopyFeedback('discord', 'frankmiind', true, 'en-US'),
+    'Discord username "frankmiind" copied to clipboard!'
   );
   assert.equal(
     formatCopyFeedback('email', 'frankcontactofficial@gmail.com', false, 'en-US'),
     'Email address: frankcontactofficial@gmail.com'
   );
   assert.equal(
-    formatCopyFeedback('discord', 'eig6', true, 'pt-BR'),
-    'Usuário do Discord "eig6" copiado para a área de transferência!'
+    formatCopyFeedback('discord', 'frankmiind', true, 'pt-BR'),
+    'Usuário do Discord "frankmiind" copiado para a área de transferência!'
   );
 });

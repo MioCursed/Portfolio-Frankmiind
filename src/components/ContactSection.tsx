@@ -86,7 +86,7 @@ export function ContactSection({ content }: ContactSectionProps) {
         </p>
 
         <div className="border-t border-line-subtle">
-          {/* Row 1: Discord (username eig6) */}
+          {/* Row 1: Discord (username frankmiind) */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-h-[108px] sm:min-h-[132px] py-5 sm:py-6 border-b border-line-subtle">
             <button
               id="copy-discord"
