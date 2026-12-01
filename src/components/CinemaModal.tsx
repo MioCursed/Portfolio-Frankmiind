@@ -46,7 +46,7 @@ export function CinemaModal({
           animate={{ opacity: 1 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/85 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-overlay backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -57,12 +57,12 @@ export function CinemaModal({
             onClick={(e) => e.stopPropagation()}
             className={`w-full ${
               isVertical ? 'max-w-[430px]' : 'max-w-[1120px]'
-            } bg-[#37403b] border border-[rgba(185,203,217,0.28)] rounded-[16px] p-3 sm:p-5 shadow-2xl`}
+            } bg-surface-elevated border border-line rounded-[16px] p-3 sm:p-5 shadow-2xl`}
           >
             <div className="flex items-center justify-between gap-4 pb-3.5 px-1">
               <div className="min-w-0">
-                <p className="text-[12px] sm:text-[13px] text-[#b9cbd9] truncate">
-                  <span className="text-[#f3e5dc] font-semibold">{project.formatBadge}</span>
+                <p className="text-[12px] sm:text-[13px] text-ink-muted truncate">
+                  <span className="text-editorial-gold font-semibold">{project.formatBadge}</span>
                   <span aria-hidden="true" className="mx-1.5">
                     ·
                   </span>
@@ -78,7 +78,7 @@ export function CinemaModal({
                 </p>
                 <h3
                   id="cinema-modal-title"
-                  className="font-display text-[18px] sm:text-[22px] font-bold text-[#fbfbfb] truncate"
+                  className="font-display text-[18px] sm:text-[22px] font-bold text-ink-display truncate"
                 >
                   {project.title}
                 </h3>
@@ -88,7 +88,7 @@ export function CinemaModal({
                 type="button"
                 onClick={onClose}
                 aria-label={closeAriaLabel}
-                className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border border-[rgba(185,203,217,0.28)] bg-[#37403b] text-[#fbfbfb] transition-colors duration-150 hover:border-[#f3e5dc] hover:bg-[#456c7b] cursor-pointer"
+                className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border border-line bg-surface text-ink transition-all duration-150 hover:border-line-interactive hover:bg-surface-hover hover:text-ink-display active:scale-[0.97] cursor-pointer"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -97,7 +97,7 @@ export function CinemaModal({
             <div
               className={`w-full ${
                 isVertical ? 'aspect-[9/16] max-h-[75vh] mx-auto' : 'aspect-video'
-              } rounded-[10px] overflow-hidden bg-black`}
+              } rounded-[10px] overflow-hidden bg-canvas-deep`}
             >
               <iframe
                 src={buildYoutubeEmbedUrl(project.youtubeId, true, project.startSeconds)}

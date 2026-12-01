@@ -28,11 +28,18 @@ test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays &
   assert.equal(shortProject.sectionId, 'short');
   assert.equal(shortProject.aspectRatio, '9:16');
 
+  const heroKamPlaysProject = findProjectById('hero-kamplays');
+  assert.ok(heroKamPlaysProject, 'Hero KamPlays project must exist for Home section');
+  assert.equal(heroKamPlaysProject.youtubeId, 'DLqeGHPN4PE');
+  assert.equal(heroKamPlaysProject.sectionId, 'hero');
+  assert.equal(heroKamPlaysProject.watchUrl, 'https://www.youtube.com/watch?v=DLqeGHPN4PE&t=24s');
+  assert.equal(heroKamPlaysProject.startSeconds, 24);
+
   const kamPlaysProject = findProjectById('long-kamplays');
   assert.ok(kamPlaysProject, 'KamPlays Long-Form project must exist');
-  assert.equal(kamPlaysProject.youtubeId, 'DLqeGHPN4PE');
-  assert.equal(kamPlaysProject.watchUrl, 'https://www.youtube.com/watch?v=DLqeGHPN4PE&t=24s');
-  assert.equal(kamPlaysProject.startSeconds, 24);
+  assert.equal(kamPlaysProject.youtubeId, 'heOCZPs-egM');
+  assert.equal(kamPlaysProject.sectionId, 'long');
+  assert.equal(kamPlaysProject.watchUrl, 'https://www.youtube.com/watch?v=heOCZPs-egM');
   assert.equal(kamPlaysProject.channelName, 'KamPlays');
   assert.equal(kamPlaysProject.aspectRatio, '16:9');
 
@@ -61,9 +68,14 @@ test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays &
 
   assert.equal(PORTFOLIO_DATA.about.tools.length, 2);
   assert.deepEqual(
-    PORTFOLIO_DATA.about.tools.map((t) => t.name),
-    ['Premiere Pro', 'After Effects']
+    PORTFOLIO_DATA.about.tools.map((t) => ({ name: t.name, iconSrc: t.iconSrc })),
+    [
+      { name: 'Premiere Pro', iconSrc: '/assets/premiere-pro-icon.png' },
+      { name: 'After Effects', iconSrc: '/assets/after-effects-icon.png' },
+    ]
   );
+  assert.ok(existsSync(new URL('../../public/assets/premiere-pro-icon.png', import.meta.url)));
+  assert.ok(existsSync(new URL('../../public/assets/after-effects-icon.png', import.meta.url)));
 
   const discord = PORTFOLIO_DATA.contact.channels.find((c) => c.id === 'discord');
   assert.ok(discord);

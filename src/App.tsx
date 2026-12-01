@@ -7,19 +7,8 @@ import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { CinemaModal } from './components/CinemaModal';
 import { Footer } from './components/Footer';
-import { PortfolioPreview } from './components/PortfolioPreview';
 
 export default function App() {
-  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
-
-  if (currentPath === '/preview') {
-    return <PortfolioPreview />;
-  }
-
-  return <PortfolioHome />;
-}
-
-function PortfolioHome() {
   const [locale, setLocale] = useState<Locale>('en-US');
 
   const [activeCinemaProjectId, setActiveCinemaProjectId] = useState<VideoProject['id'] | null>(
@@ -35,14 +24,15 @@ function PortfolioHome() {
   const shortProject =
     content.projects.find((p) => p.sectionId === 'short') ?? content.projects[0];
   const longProjects = content.projects.filter((p) => p.sectionId === 'long');
-  const featuredProject = longProjects[0] ?? content.projects[0];
+  const featuredProject =
+    content.projects.find((p) => p.sectionId === 'hero') ?? longProjects[0] ?? content.projects[0];
   const activeCinemaProject =
     activeCinemaProjectId !== null
       ? content.projects.find((p) => p.id === activeCinemaProjectId) ?? null
       : null;
 
   return (
-    <div id="top" className="min-h-screen bg-[#2b302c] text-[#fbfbfb] flex flex-col">
+    <div id="top" className="min-h-screen bg-canvas text-ink flex flex-col">
       <Header
         content={content}
         locale={locale}

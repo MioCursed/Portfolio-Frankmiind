@@ -8,8 +8,8 @@ export interface ShortFormHighlight {
 }
 
 export interface VideoProject {
-  id: 'short' | 'long-kamplays' | 'long-fleexi';
-  sectionId: 'short' | 'long';
+  id: 'hero-kamplays' | 'short' | 'long-kamplays' | 'long-fleexi';
+  sectionId: 'hero' | 'short' | 'long';
   sectionHeading: string;
   aspectRatio: '9:16' | '16:9';
   formatBadge: string;
@@ -121,14 +121,14 @@ const SHARED_TOOLS: SoftwareTool[] = [
     id: 'premiere-pro',
     vendor: 'Adobe',
     name: 'Premiere Pro',
-    iconSrc: '/assets/aistudio/adobe-premiere-pro-icon_55a453cc.svg',
+    iconSrc: '/assets/premiere-pro-icon.png',
     iconAlt: 'Adobe Premiere Pro icon',
   },
   {
     id: 'after-effects',
     vendor: 'Adobe',
     name: 'After Effects',
-    iconSrc: '/assets/aistudio/adobe-after-effects-icon_0546d88c.svg',
+    iconSrc: '/assets/after-effects-icon.png',
     iconAlt: 'Adobe After Effects icon',
   },
 ];
@@ -206,6 +206,21 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
     },
     projects: [
       {
+        id: 'hero-kamplays',
+        sectionId: 'hero',
+        sectionHeading: 'Featured.',
+        aspectRatio: '16:9',
+        formatBadge: 'YouTube Video',
+        formatDetails: 'Gameplay Edit',
+        title: 'Every Era of Roblox Flight Simulators',
+        channelName: 'KamPlays',
+        channelUrl: 'https://www.youtube.com/@KamPlays',
+        youtubeId: 'DLqeGHPN4PE',
+        watchUrl: 'https://www.youtube.com/watch?v=DLqeGHPN4PE&t=24s',
+        thumbnailSrc: '/assets/dlqeghpn4pe-thumb.jpg',
+        startSeconds: 24,
+      },
+      {
         id: 'short',
         sectionId: 'short',
         sectionHeading: 'Short-Form.',
@@ -226,13 +241,12 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
         aspectRatio: '16:9',
         formatBadge: 'YouTube Video',
         formatDetails: 'Gameplay Edit',
-        title: 'Every Era of Roblox Flight Simulators',
+        title: 'I Tested FLIGHT SIMULATORS With 0 Players.. (Roblox)',
         channelName: 'KamPlays',
         channelUrl: 'https://www.youtube.com/@KamPlays',
-        youtubeId: 'DLqeGHPN4PE',
-        watchUrl: 'https://www.youtube.com/watch?v=DLqeGHPN4PE&t=24s',
-        thumbnailSrc: '/assets/dlqeghpn4pe-thumb.jpg',
-        startSeconds: 24,
+        youtubeId: 'heOCZPs-egM',
+        watchUrl: 'https://www.youtube.com/watch?v=heOCZPs-egM',
+        thumbnailSrc: '/assets/heoczps-egm-thumb.jpg',
       },
       {
         id: 'long-fleexi',
@@ -372,6 +386,21 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
     },
     projects: [
       {
+        id: 'hero-kamplays',
+        sectionId: 'hero',
+        sectionHeading: 'Destaque.',
+        aspectRatio: '16:9',
+        formatBadge: 'YouTube',
+        formatDetails: 'Gameplay Edit',
+        title: 'Every Era of Roblox Flight Simulators',
+        channelName: 'KamPlays',
+        channelUrl: 'https://www.youtube.com/@KamPlays',
+        youtubeId: 'DLqeGHPN4PE',
+        watchUrl: 'https://www.youtube.com/watch?v=DLqeGHPN4PE&t=24s',
+        thumbnailSrc: '/assets/dlqeghpn4pe-thumb.jpg',
+        startSeconds: 24,
+      },
+      {
         id: 'short',
         sectionId: 'short',
         sectionHeading: 'Shorts.',
@@ -392,13 +421,12 @@ export const PORTFOLIO_I18N: Record<Locale, PortfolioContent> = {
         aspectRatio: '16:9',
         formatBadge: 'YouTube',
         formatDetails: 'Gameplay Edit',
-        title: 'Every Era of Roblox Flight Simulators',
+        title: 'I Tested FLIGHT SIMULATORS With 0 Players.. (Roblox)',
         channelName: 'KamPlays',
         channelUrl: 'https://www.youtube.com/@KamPlays',
-        youtubeId: 'DLqeGHPN4PE',
-        watchUrl: 'https://www.youtube.com/watch?v=DLqeGHPN4PE&t=24s',
-        thumbnailSrc: '/assets/dlqeghpn4pe-thumb.jpg',
-        startSeconds: 24,
+        youtubeId: 'heOCZPs-egM',
+        watchUrl: 'https://www.youtube.com/watch?v=heOCZPs-egM',
+        thumbnailSrc: '/assets/heoczps-egm-thumb.jpg',
       },
       {
         id: 'long-fleexi',

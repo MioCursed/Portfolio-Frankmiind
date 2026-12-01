@@ -5,23 +5,54 @@
   --font-display: "Archivo", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-canvas: #2b302c;
-  --color-surface: #37403b;
-  --color-surface-raised: #456c7b;
-  --color-ink: #fbfbfb;
-  --color-muted: #b9cbd9;
-  --color-subtle: #a7b9cd;
-  --color-accent: #f3e5dc;
-  --color-accent-cool: #456c7b;
+  /* Elephant Dark Plus — Foundations & Surfaces (yeytaken.elephant-theme) */
+  --color-canvas-deep: #020202;
+  --color-chrome: #020202;
+  --color-canvas-alt: #020202;
+  --color-canvas: #020202;
+  --color-surface: #0A0A0A;
+  --color-surface-elevated: #111111;
+  --color-surface-hover: #1A1A1A;
+  --color-surface-selected: #1E1E1E;
+  --color-overlay: rgba(2, 2, 2, 0.88);
+
+  /* Elephant Dark Plus — Typography */
+  --color-ink-display: #FAFAFA;
+  --color-ink: #E0E0E0;
+  --color-ink-secondary: #C1C1C1;
+  --color-ink-muted: #888888;
+  --color-ink-disabled: #6B737C;
+
+  /* Elephant Dark Plus — Borders & Separators */
+  --color-line-subtle: #111111;
+  --color-line: #1E1E1E;
+  --color-line-strong: #444444;
+  --color-line-interactive: rgba(121, 184, 255, 0.45);
+  --color-focus-ring: #79B8FF;
+
+  /* Elephant Dark Plus — Calm Blue Accents */
+  --color-accent: #79B8FF;
+  --color-accent-hover: #9CAFD5;
+  --color-accent-active: #FAFAFA;
+  --color-accent-ink: #020202;
+  --color-editorial: #9CAFD5;
+  --color-editorial-gold: #9DB1C5;
+  --color-status-success: #79B8FF;
 }
 
 @layer base {
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
     scroll-padding-top: 96px;
-    background-color: #2b302c;
-    color: #fbfbfb;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-surface-selected);
+    color: var(--color-ink-display);
   }
 
   @media (max-width: 1023px) {
@@ -44,7 +75,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid #f3e5dc;
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 4px;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    color: var(--color-ink-disabled);
+    cursor: not-allowed;
   }
 }

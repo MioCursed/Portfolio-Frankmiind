@@ -17,7 +17,7 @@ export function Hero({ content, featuredProject, onOpenCinema }: HeroProps) {
   const resolvedThumbSrc =
     thumbStage === 'local'
       ? featuredProject.thumbnailSrc
-      : buildYoutubeThumbnailUrl(featuredProject.youtubeId, 'hqdefault');
+      : buildYoutubeThumbnailUrl(featuredProject.youtubeId, 'maxresdefault');
 
   return (
     <section
@@ -35,12 +35,12 @@ export function Hero({ content, featuredProject, onOpenCinema }: HeroProps) {
         >
           {/* Role Kicker */}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-5">
-            <p className="text-[14px] sm:text-[15px] font-medium text-[#b9cbd9] tracking-[0.01em]">
+            <p className="text-[14px] sm:text-[15px] font-medium text-ink-muted tracking-[0.01em]">
               <span>@{content.fullHandle}</span>
-              <span aria-hidden="true" className="mx-2 text-[#a7b9cd]">
+              <span aria-hidden="true" className="mx-2 text-ink-muted">
                 ·
               </span>
-              <span className="text-[#f3e5dc] font-semibold tracking-wide">
+              <span className="text-editorial-gold font-semibold tracking-wide">
                 {content.kickerRole}
               </span>
             </p>
@@ -48,17 +48,17 @@ export function Hero({ content, featuredProject, onOpenCinema }: HeroProps) {
 
           <h1
             id="hero-title"
-            className="font-display text-[clamp(40px,4.6vw,72px)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#fbfbfb] mb-8 text-balance"
+            className="font-display text-[clamp(40px,4.6vw,72px)] font-extrabold leading-[1.06] tracking-[-0.03em] text-ink-display mb-8 text-balance"
           >
             {content.heroHeadlinePrefix}
-            <span className="text-[#f3e5dc]">{content.heroHeadlineHighlight}</span>
-            <span className="text-[#f3e5dc]">.</span>
+            <span className="text-editorial">{content.heroHeadlineHighlight}</span>
+            <span className="text-accent">.</span>
           </h1>
 
           <div className="flex flex-wrap items-center gap-3.5">
             <a
               href={content.heroPrimaryCta.href}
-              className="min-h-[52px] sm:min-h-[56px] inline-flex items-center justify-center gap-2 px-6 py-3 text-[15px] sm:text-[16px] font-bold rounded-[14px] border border-[#f3e5dc] bg-[#f3e5dc] text-[#2b302c] hover:bg-[#e8e9e4] hover:border-[#e8e9e4] hover:-translate-y-0.5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0"
+              className="min-h-[52px] sm:min-h-[56px] inline-flex items-center justify-center gap-2 px-6 py-3 text-[15px] sm:text-[16px] font-bold rounded-[14px] border border-accent bg-accent text-accent-ink hover:bg-accent-hover hover:border-accent-hover active:scale-[0.98] hover:-translate-y-0.5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0"
             >
               <span>{content.heroPrimaryCta.label}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -66,7 +66,7 @@ export function Hero({ content, featuredProject, onOpenCinema }: HeroProps) {
 
             <a
               href={content.heroSecondaryCta.href}
-              className="min-h-[52px] sm:min-h-[56px] inline-flex items-center justify-center px-6 py-3 text-[15px] sm:text-[16px] font-bold rounded-[14px] border border-[rgba(185,203,217,0.28)] bg-transparent text-[#fbfbfb] hover:bg-[#456c7b] hover:border-[#f3e5dc] hover:-translate-y-0.5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0"
+              className="min-h-[52px] sm:min-h-[56px] inline-flex items-center justify-center px-6 py-3 text-[15px] sm:text-[16px] font-bold rounded-[14px] border border-line bg-surface text-ink hover:bg-surface-hover hover:border-line-interactive hover:text-ink-display active:scale-[0.98] hover:-translate-y-0.5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0"
             >
               {content.heroSecondaryCta.label}
             </a>
@@ -78,13 +78,13 @@ export function Hero({ content, featuredProject, onOpenCinema }: HeroProps) {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="bg-[#37403b] border border-[rgba(185,203,217,0.28)] hover:border-[#f3e5dc] p-2 sm:p-2.5 rounded-[20px] sm:rounded-[24px] min-w-0 transition-all duration-200 shadow-[0_18px_48px_rgba(0,0,0,0.35)]"
+          className="bg-surface border border-line hover:border-line-interactive p-2 sm:p-2.5 rounded-[20px] sm:rounded-[24px] min-w-0 transition-all duration-200 shadow-[0_18px_48px_rgba(20,20,20,0.55)]"
         >
           <button
             type="button"
             onClick={() => onOpenCinema(featuredProject)}
             aria-label={`Open featured video "${featuredProject.title}"`}
-            className="group relative block w-full aspect-video overflow-hidden rounded-[14px] sm:rounded-[16px] bg-[#2b302c] text-left cursor-pointer"
+            className="group relative block w-full aspect-video overflow-hidden rounded-[14px] sm:rounded-[16px] bg-chrome text-left cursor-pointer"
           >
             {thumbStage !== 'fallback' ? (
               <img
@@ -97,11 +97,11 @@ export function Hero({ content, featuredProject, onOpenCinema }: HeroProps) {
                 className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-[#2b302c] p-6 text-center">
-                <span className="font-display text-xl font-bold text-[#fbfbfb]">
+              <div className="w-full h-full flex flex-col items-center justify-center bg-chrome p-6 text-center">
+                <span className="font-display text-xl font-bold text-ink-display">
                   {featuredProject.title}
                 </span>
-                <span className="text-sm text-[#b9cbd9] mt-1">
+                <span className="text-sm text-ink-muted mt-1">
                   {featuredProject.channelName}
                 </span>
               </div>
@@ -110,13 +110,13 @@ export function Hero({ content, featuredProject, onOpenCinema }: HeroProps) {
             {/* Subtle bottom gradient keeps the caption readable without covering the thumbnail. */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent transition-opacity duration-200"
+              className="absolute inset-0 bg-gradient-to-t from-canvas-deep/85 via-canvas-deep/15 to-transparent transition-opacity duration-200"
             />
 
             <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
               <div className="min-w-0">
-                <p className="text-[12px] sm:text-[13px] font-medium text-[#d4dae8]">
-                  <span className="text-[#f3e5dc] font-semibold">
+                <p className="text-[12px] sm:text-[13px] font-medium text-ink-secondary">
+                  <span className="text-editorial-gold font-semibold">
                     {content.heroFeaturedBadge}
                   </span>
                   <span aria-hidden="true" className="mx-1.5">
@@ -124,7 +124,7 @@ export function Hero({ content, featuredProject, onOpenCinema }: HeroProps) {
                   </span>
                   <span>{featuredProject.channelName}</span>
                 </p>
-                <p className="text-[16px] sm:text-[19px] font-bold text-[#fbfbfb] truncate mt-0.5">
+                <p className="text-[16px] sm:text-[19px] font-bold text-ink-display truncate mt-0.5">
                   {featuredProject.title}
                 </p>
               </div>

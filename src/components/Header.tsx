@@ -48,16 +48,16 @@ export function Header({ content, locale, onToggleLocale }: HeaderProps) {
   const flagSrc = locale === 'en-US' ? '/assets/language-us.png' : '/assets/language-br.png';
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[rgba(185,203,217,0.18)] bg-[#2b302c]/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-line bg-chrome/95 backdrop-blur-xl">
       <div className="mx-auto flex w-[min(1200px,calc(100%-32px))] flex-wrap items-center justify-between gap-x-5 gap-y-3 py-3 sm:w-[min(1200px,calc(100%-64px))] lg:h-[80px] lg:flex-nowrap lg:py-0 xl:w-[min(1200px,calc(100%-96px))]">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#home"
           aria-label="FrankMiind, home"
-          className="font-display text-[26px] sm:text-[29px] font-extrabold tracking-[-0.06em] leading-none text-[#fbfbfb] whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-90"
+          className="font-display text-[26px] sm:text-[29px] font-extrabold tracking-[-0.06em] leading-none text-ink-display whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-90"
         >
           {content.brandName}
-          <span className="text-[#f3e5dc]">.</span>
+          <span className="text-accent">.</span>
         </a>
 
         {/* Zone 2: Concise single-line navigation links */}
@@ -74,7 +74,7 @@ export function Header({ content, locale, onToggleLocale }: HeaderProps) {
                   href={item.href}
                   aria-current={isActive ? 'true' : undefined}
                   className={`group relative snap-start py-1 text-[14px] font-medium transition-colors duration-200 sm:text-[15px] whitespace-nowrap shrink-0 ${
-                    isActive ? 'text-[#fbfbfb]' : 'text-[#d4dae8] hover:text-[#fbfbfb]'
+                    isActive ? 'text-ink-display' : 'text-ink-secondary hover:text-ink-display'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -82,8 +82,8 @@ export function Header({ content, locale, onToggleLocale }: HeaderProps) {
                     aria-hidden="true"
                     className={`pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] rounded-full origin-left transition-transform duration-200 ${
                       isActive
-                        ? 'scale-x-100 bg-[#f3e5dc]'
-                        : 'scale-x-0 group-hover:scale-x-100 bg-[#b9cbd9]'
+                        ? 'scale-x-100 bg-accent'
+                        : 'scale-x-0 group-hover:scale-x-100 bg-ink-muted'
                     }`}
                   />
                 </a>
@@ -98,50 +98,45 @@ export function Header({ content, locale, onToggleLocale }: HeaderProps) {
             onClick={() => onToggleLocale(nextLocale)}
             aria-label={content.languageToggleAriaLabel}
             title={content.languageToggleAriaLabel}
-            className="group inline-flex min-h-[62px] min-w-[54px] flex-col items-center justify-center gap-1 rounded-[14px] border border-[rgba(185,203,217,0.22)] bg-[#37403b]/75 px-2 py-1.5 text-[#fbfbfb] shadow-sm backdrop-blur-md transition-all duration-200 hover:border-[#f3e5dc]/70 hover:bg-[#456c7b]/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3e5dc] cursor-pointer shrink-0"
+            className="group relative inline-grid h-[42px] w-[56px] place-items-center overflow-hidden rounded-[11px] p-0 border-0 bg-transparent shadow-[0_4px_14px_rgba(0,0,0,0.45)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.04] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer shrink-0"
           >
-            <span className="relative inline-flex h-3.5 items-center justify-center overflow-hidden font-mono text-[10px] font-bold tracking-[0.16em] text-[#f3e5dc]">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={shortCode}
-                  initial={prefersReducedMotion ? false : { y: 6, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { y: -6, opacity: 0 }}
-                  transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                  className="block leading-none"
-                >
-                  {shortCode}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-            <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-full border border-[rgba(185,203,217,0.24)] bg-[#f3e5dc]/10 shadow-[0_4px_14px_rgba(0,0,0,0.24)] backdrop-blur-md transition-transform duration-200 group-hover:scale-105">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.img
-                  key={flagSrc}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={locale}
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="relative grid h-full w-full place-items-center overflow-hidden rounded-[11px]"
+              >
+                <img
                   src={flagSrc}
                   alt=""
                   aria-hidden="true"
-                  initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 0.18 }}
-                  className="h-full w-full object-contain p-0.5"
+                  className="pointer-events-none absolute inset-0 h-full w-full scale-[1.32] object-cover blur-[1.2px] brightness-[0.9] saturate-[1.1]"
                 />
-              </AnimatePresence>
-            </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-black/15 transition-colors duration-200 group-hover:bg-black/5"
+                />
+                <span className="relative z-10 font-sans text-[14px] font-extrabold leading-none tracking-[0.03em] text-ink-display drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] select-none">
+                  {shortCode}
+                </span>
+              </motion.span>
+            </AnimatePresence>
           </button>
 
           <a
             href="#contact"
             aria-current={activeSection === 'contact' ? 'true' : undefined}
-            className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border px-3.5 py-2.5 text-[13px] font-semibold text-[#fbfbfb] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#f3e5dc] hover:bg-[#456c7b] sm:px-4 sm:text-[14px] whitespace-nowrap shrink-0 ${
+            className={`group inline-flex h-[42px] items-center gap-1.5 rounded-[12px] border px-3.5 text-[13px] font-semibold transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-line-interactive hover:bg-surface-hover active:scale-[0.98] sm:px-4 sm:text-[14px] whitespace-nowrap shrink-0 ${
               activeSection === 'contact'
-                ? 'border-[#f3e5dc] bg-[#456c7b]'
-                : 'border-[rgba(185,203,217,0.28)]'
+                ? 'border-line-interactive bg-surface-selected text-ink-display'
+                : 'border-line bg-surface text-ink'
             }`}
           >
             <span>{content.headerContactLabel}</span>
-            <ArrowUpRight className="h-4 w-4 text-[#b9cbd9]" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 text-ink-muted transition-colors duration-150 group-hover:text-accent" aria-hidden="true" />
           </a>
         </div>
       </div>

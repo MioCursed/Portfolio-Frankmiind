@@ -58,7 +58,7 @@ export function ContactSection({ content }: ContactSectionProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-[112px] lg:pb-[132px] border-t border-[rgba(185,203,217,0.18)]"
+      className="pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-[112px] lg:pb-[132px] bg-canvas border-t border-line-subtle"
     >
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
@@ -69,24 +69,24 @@ export function ContactSection({ content }: ContactSectionProps) {
       >
         <h2
           id="contact-heading"
-          className="font-display text-[clamp(38px,5.2vw,80px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#fbfbfb] mb-4 text-balance"
+          className="font-display text-[clamp(38px,5.2vw,80px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-display mb-4 text-balance"
         >
           {content.contact.heading.endsWith('.') ? (
             <>
               {content.contact.heading.slice(0, -1)}
-              <span className="text-[#f3e5dc]">.</span>
+              <span className="text-accent">.</span>
             </>
           ) : (
             content.contact.heading
           )}
         </h2>
-        <p className="text-[17px] sm:text-[20px] text-[#b9cbd9] max-w-[54ch] mb-10 text-pretty">
+        <p className="text-[17px] sm:text-[20px] text-ink-secondary max-w-[54ch] mb-10 text-pretty">
           {content.contact.intro}
         </p>
 
-        <div className="border-t border-[rgba(185,203,217,0.18)]">
+        <div className="border-t border-line-subtle">
           {/* Row 1: Discord (username eig6) */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-h-[108px] sm:min-h-[132px] py-5 sm:py-6 border-b border-[rgba(185,203,217,0.18)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-h-[108px] sm:min-h-[132px] py-5 sm:py-6 border-b border-line-subtle">
             <button
               id="copy-discord"
               type="button"
@@ -94,7 +94,7 @@ export function ContactSection({ content }: ContactSectionProps) {
               aria-label={`${discordChannel.actionHint}: ${discordChannel.displayValue}`}
               className="group flex items-center gap-4 sm:gap-5 text-left flex-1 min-w-0 cursor-pointer transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:translate-x-1.5"
             >
-              <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-[rgba(185,203,217,0.28)] group-hover:border-[#f3e5dc] rounded-[14px] sm:rounded-[18px] bg-[#37403b] text-[#fbfbfb] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
+              <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-line group-hover:border-line-interactive group-hover:bg-surface-hover rounded-[14px] sm:rounded-[18px] bg-surface text-ink group-hover:text-ink-display transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -106,19 +106,19 @@ export function ContactSection({ content }: ContactSectionProps) {
               </span>
 
               <span className="flex flex-col min-w-0 flex-1">
-                <span className="text-[14px] sm:text-[16px] text-[#b9cbd9] mb-1">
+                <span className="text-[14px] sm:text-[16px] text-ink-muted mb-1">
                   {discordChannel.label}
                 </span>
-                <span className="text-[clamp(22px,3vw,36px)] font-bold tracking-[-0.04em] leading-[1.2] text-[#fbfbfb] group-hover:text-[#fbfbfb] transition-colors duration-150 break-all">
+                <span className="text-[clamp(22px,3vw,36px)] font-bold tracking-[-0.04em] leading-[1.2] text-ink-display group-hover:text-accent-hover transition-colors duration-150 break-all">
                   {discordChannel.displayValue}
                 </span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#b9cbd9] group-hover:text-[#fbfbfb] transition-colors duration-150 shrink-0 pr-2">
+              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink-muted group-hover:text-ink transition-colors duration-150 shrink-0 pr-2">
                 {copiedId === 'discord' ? (
                   <>
-                    <Check className="w-5 h-5 text-[#f3e5dc]" aria-hidden="true" />
-                    <span className="text-[#f3e5dc]">{content.contact.copiedLabel}</span>
+                    <Check className="w-5 h-5 text-status-success" aria-hidden="true" />
+                    <span className="text-status-success">{content.contact.copiedLabel}</span>
                   </>
                 ) : (
                   <>
@@ -134,10 +134,10 @@ export function ContactSection({ content }: ContactSectionProps) {
                 href={discordChannel.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] text-[14px] font-semibold text-[#d4dae8] hover:text-[#fbfbfb] bg-[#37403b] hover:bg-[#456c7b] border border-[rgba(185,203,217,0.28)] hover:border-[#f3e5dc] rounded-[12px] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 self-start sm:self-center"
+                className="group inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] text-[14px] font-semibold text-ink-secondary hover:text-ink-display bg-surface hover:bg-surface-hover border border-line hover:border-line-interactive active:scale-[0.98] rounded-[12px] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 self-start sm:self-center"
               >
                 <span>{discordChannel.secondaryLinkLabel}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#b9cbd9]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-ink-muted transition-colors duration-150 group-hover:text-accent-hover" aria-hidden="true" />
               </a>
             )}
           </div>
@@ -148,9 +148,9 @@ export function ContactSection({ content }: ContactSectionProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${twitterChannel.actionHint}`}
-            className="group flex items-center gap-4 sm:gap-5 min-h-[108px] sm:min-h-[132px] py-5 sm:py-6 pr-2 border-b border-[rgba(185,203,217,0.18)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:translate-x-1.5"
+            className="group flex items-center gap-4 sm:gap-5 min-h-[108px] sm:min-h-[132px] py-5 sm:py-6 pr-2 border-b border-line-subtle transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:translate-x-1.5"
           >
-            <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-[rgba(185,203,217,0.28)] group-hover:border-[#f3e5dc] rounded-[14px] sm:rounded-[18px] bg-[#37403b] text-[#fbfbfb] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
+            <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-line group-hover:border-line-interactive group-hover:bg-surface-hover rounded-[14px] sm:rounded-[18px] bg-surface text-ink group-hover:text-ink-display transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -162,22 +162,22 @@ export function ContactSection({ content }: ContactSectionProps) {
             </span>
 
             <span className="flex flex-col min-w-0 flex-1">
-              <span className="text-[14px] sm:text-[16px] text-[#b9cbd9] mb-1">
+              <span className="text-[14px] sm:text-[16px] text-ink-muted mb-1">
                 {twitterChannel.label}
               </span>
-              <span className="text-[clamp(22px,3vw,36px)] font-bold tracking-[-0.04em] leading-[1.2] text-[#fbfbfb] group-hover:text-[#fbfbfb] transition-colors duration-150 break-all">
+              <span className="text-[clamp(22px,3vw,36px)] font-bold tracking-[-0.04em] leading-[1.2] text-ink-display group-hover:text-accent-hover active:text-accent-active transition-colors duration-150 break-all">
                 {twitterChannel.displayValue}
               </span>
             </span>
 
             <ArrowUpRight
-              className="w-6 h-6 sm:w-7 sm:h-7 text-[#b9cbd9] group-hover:text-[#fbfbfb] transition-colors duration-150 shrink-0"
+              className="w-6 h-6 sm:w-7 sm:h-7 text-ink-muted group-hover:text-accent-hover transition-colors duration-150 shrink-0"
               aria-hidden="true"
             />
           </a>
 
           {/* Row 3: Email */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-h-[108px] sm:min-h-[132px] py-5 sm:py-6 border-b border-[rgba(185,203,217,0.18)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-h-[108px] sm:min-h-[132px] py-5 sm:py-6 border-b border-line-subtle">
             <button
               id="copy-email"
               type="button"
@@ -185,24 +185,24 @@ export function ContactSection({ content }: ContactSectionProps) {
               aria-label={`${emailChannel.actionHint}: ${emailChannel.displayValue}`}
               className="group flex items-center gap-4 sm:gap-5 text-left flex-1 min-w-0 cursor-pointer transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:translate-x-1.5"
             >
-              <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-[rgba(185,203,217,0.28)] group-hover:border-[#f3e5dc] rounded-[14px] sm:rounded-[18px] bg-[#37403b] text-[#fbfbfb] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
+              <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-line group-hover:border-line-interactive group-hover:bg-surface-hover rounded-[14px] sm:rounded-[18px] bg-surface text-ink group-hover:text-ink-display transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
                 <Mail className="w-6 h-6 sm:w-[32px] sm:h-[32px]" aria-hidden="true" />
               </span>
 
               <span className="flex flex-col min-w-0 flex-1">
-                <span className="text-[14px] sm:text-[16px] text-[#b9cbd9] mb-1">
+                <span className="text-[14px] sm:text-[16px] text-ink-muted mb-1">
                   {emailChannel.label}
                 </span>
-                <span className="text-[clamp(18px,2.7vw,34px)] font-bold tracking-[-0.035em] leading-[1.25] text-[#fbfbfb] group-hover:text-[#fbfbfb] transition-colors duration-150 break-all">
+                <span className="text-[clamp(18px,2.7vw,34px)] font-bold tracking-[-0.035em] leading-[1.25] text-ink-display group-hover:text-accent-hover transition-colors duration-150 break-all">
                   {emailChannel.displayValue}
                 </span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#b9cbd9] group-hover:text-[#fbfbfb] transition-colors duration-150 shrink-0 pr-2">
+              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink-muted group-hover:text-ink transition-colors duration-150 shrink-0 pr-2">
                 {copiedId === 'email' ? (
                   <>
-                    <Check className="w-5 h-5 text-[#f3e5dc]" aria-hidden="true" />
-                    <span className="text-[#f3e5dc]">{content.contact.copiedLabel}</span>
+                    <Check className="w-5 h-5 text-status-success" aria-hidden="true" />
+                    <span className="text-status-success">{content.contact.copiedLabel}</span>
                   </>
                 ) : (
                   <>
@@ -216,10 +216,10 @@ export function ContactSection({ content }: ContactSectionProps) {
             {emailChannel.href && (
               <a
                 href={emailChannel.href}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] text-[14px] font-semibold text-[#d4dae8] hover:text-[#fbfbfb] bg-[#37403b] hover:bg-[#456c7b] border border-[rgba(185,203,217,0.28)] hover:border-[#f3e5dc] rounded-[12px] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 self-start sm:self-center"
+                className="group inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] text-[14px] font-semibold text-ink-secondary hover:text-ink-display bg-surface hover:bg-surface-hover border border-line hover:border-line-interactive active:scale-[0.98] rounded-[12px] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 self-start sm:self-center"
               >
                 <span>{emailChannel.secondaryLinkLabel}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#b9cbd9]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-ink-muted transition-colors duration-150 group-hover:text-accent-hover" aria-hidden="true" />
               </a>
             )}
           </div>
@@ -229,7 +229,7 @@ export function ContactSection({ content }: ContactSectionProps) {
           id="copy-status"
           role="status"
           aria-live="polite"
-          className="text-[#f3e5dc] text-[15px] sm:text-[16px] font-medium min-h-[1.75em] mt-4"
+          className="text-status-success text-[15px] sm:text-[16px] font-medium min-h-[1.75em] mt-4"
         >
           {copyStatus}
         </p>

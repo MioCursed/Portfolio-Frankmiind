@@ -33,7 +33,7 @@ export function buildYoutubeEmbedUrl(
 
 export function buildYoutubeThumbnailUrl(
   youtubeId: string,
-  quality: 'maxresdefault' | 'hqdefault' = 'hqdefault'
+  quality: 'maxresdefault' | 'hqdefault' | 'oar2' = 'hqdefault'
 ): string {
   const cleanId = youtubeId.trim();
   return `https://i.ytimg.com/vi/${encodeURIComponent(cleanId)}/${quality}.jpg`;
