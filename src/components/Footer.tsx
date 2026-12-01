@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
 import { PortfolioContent } from '../data/portfolioData';
+import { EASE_OUT_QUINT } from '../utils/motionConfig';
 
 interface FooterProps {
   content: PortfolioContent;
 }
 
 export function Footer({ content }: FooterProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [showBackToTop, setShowBackToTop] = useState(false);
   const currentYear = new Date().getFullYear();
 
@@ -52,19 +55,40 @@ export function Footer({ content }: FooterProps) {
         </div>
       </footer>
 
-      <a
-        href="#top"
-        id="back-to-top"
-        aria-label={content.backToTopLabel}
-        title={content.backToTopLabel}
-        className={`fixed bottom-5 right-5 sm:bottom-7 sm:right-7 w-12 h-12 sm:w-[54px] sm:h-[54px] border border-line hover:border-line-interactive bg-surface-elevated hover:bg-surface-hover text-ink hover:text-ink-display active:scale-[0.97] rounded-[13px] grid place-items-center z-30 shadow-lg transition-all duration-200 ${
-          showBackToTop
-            ? 'opacity-100 visible translate-y-0'
-            : 'opacity-0 invisible translate-y-2.5 pointer-events-none'
-        }`}
-      >
-        <ArrowUp className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
-      </a>
+      <AnimatePresence>
+        {showBackToTop && (
+          <motion.a
+            href="#top"
+            id="back-to-top"
+            aria-label={content.backToTopLabel}
+            title={content.backToTopLabel}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.95, y: 8 }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              transition: { duration: 0.2, ease: EASE_OUT_QUINT },
+            }}
+            exit={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : {
+                    opacity: 0,
+                    scale: 0.95,
+                    y: 6,
+                    transition: { duration: 0.15, ease: EASE_OUT_QUINT },
+                  }
+            }
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+            className="group fixed bottom-5 right-5 sm:bottom-7 sm:right-7 w-12 h-12 sm:w-[54px] sm:h-[54px] border border-line hover:border-line-interactive bg-surface-elevated hover:bg-surface-hover text-ink hover:text-ink-display rounded-[13px] grid place-items-center z-30 shadow-lg transition-[background-color,border-color,color] duration-150 ease-out will-change-transform"
+          >
+            <ArrowUp
+              className="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-150 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </motion.a>
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { PortfolioContent } from '../data/portfolioData';
+import { EASE_OUT_QUINT, SECTION_REVEAL, VIEWPORT_ONCE } from '../utils/motionConfig';
 import { formatCopyFeedback } from '../utils/portfolioUtils';
 
 async function copyTextToClipboard(value: string): Promise<boolean> {
@@ -61,10 +62,10 @@ export function ContactSection({ content }: ContactSectionProps) {
       className="pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-[112px] lg:pb-[132px] bg-canvas border-t border-line-subtle"
     >
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        viewport={VIEWPORT_ONCE}
+        transition={SECTION_REVEAL}
         className="w-[min(1200px,calc(100%-34px))] sm:w-[min(1200px,calc(100%-72px))] xl:w-[min(1200px,calc(100%-104px))] mx-auto"
       >
         <h2
@@ -92,9 +93,9 @@ export function ContactSection({ content }: ContactSectionProps) {
               type="button"
               onClick={() => handleCopy('discord', discordChannel.copyValue!)}
               aria-label={`${discordChannel.actionHint}: ${discordChannel.displayValue}`}
-              className="group flex items-center gap-4 sm:gap-5 text-left flex-1 min-w-0 cursor-pointer transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:translate-x-1.5"
+              className="group flex items-center gap-4 sm:gap-5 text-left flex-1 min-w-0 cursor-pointer transition-transform duration-150 ease-out active:scale-[0.99] [@media(hover:hover)_and_(pointer:fine)]:sm:hover:translate-x-1.5"
             >
-              <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-line group-hover:border-line-interactive group-hover:bg-surface-hover rounded-[14px] sm:rounded-[18px] bg-surface text-ink group-hover:text-ink-display transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
+              <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-line group-hover:border-line-interactive group-hover:bg-surface-hover rounded-[14px] sm:rounded-[18px] bg-surface text-ink group-hover:text-ink-display transition-[background-color,border-color,color] duration-150 ease-out">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -114,18 +115,34 @@ export function ContactSection({ content }: ContactSectionProps) {
                 </span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink-muted group-hover:text-ink transition-colors duration-150 shrink-0 pr-2">
-                {copiedId === 'discord' ? (
-                  <>
-                    <Check className="w-5 h-5 text-status-success" aria-hidden="true" />
-                    <span className="text-status-success">{content.contact.copiedLabel}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4" aria-hidden="true" />
-                    <span className="hidden md:inline">{content.contact.copyLabel}</span>
-                  </>
-                )}
+              <span className="inline-flex items-center text-[14px] font-semibold text-ink-muted group-hover:text-ink transition-colors duration-150 shrink-0 pr-2">
+                <AnimatePresence mode="wait" initial={false}>
+                  {copiedId === 'discord' ? (
+                    <motion.span
+                      key="discord-copied"
+                      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+                      transition={{ duration: 0.15, ease: EASE_OUT_QUINT }}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <Check className="w-5 h-5 text-status-success" aria-hidden="true" />
+                      <span className="text-status-success">{content.contact.copiedLabel}</span>
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="discord-copy"
+                      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+                      transition={{ duration: 0.15, ease: EASE_OUT_QUINT }}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <Copy className="w-4 h-4" aria-hidden="true" />
+                      <span className="hidden md:inline">{content.contact.copyLabel}</span>
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </span>
             </button>
 
@@ -134,10 +151,13 @@ export function ContactSection({ content }: ContactSectionProps) {
                 href={discordChannel.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] text-[14px] font-semibold text-ink-secondary hover:text-ink-display bg-surface hover:bg-surface-hover border border-line hover:border-line-interactive active:scale-[0.98] rounded-[12px] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 self-start sm:self-center"
+                className="group inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] text-[14px] font-semibold text-ink-secondary hover:text-ink-display bg-surface hover:bg-surface-hover border border-line hover:border-line-interactive active:scale-[0.97] rounded-[12px] transition-[transform,background-color,border-color,color] duration-150 ease-out whitespace-nowrap shrink-0 self-start sm:self-center"
               >
                 <span>{discordChannel.secondaryLinkLabel}</span>
-                <ArrowUpRight className="w-4 h-4 text-ink-muted transition-colors duration-150 group-hover:text-accent-hover" aria-hidden="true" />
+                <ArrowUpRight
+                  className="w-4 h-4 text-ink-muted transition-[transform,color] duration-150 ease-out group-hover:text-accent-hover [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
             )}
           </div>
@@ -148,9 +168,9 @@ export function ContactSection({ content }: ContactSectionProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${twitterChannel.actionHint}`}
-            className="group flex items-center gap-4 sm:gap-5 min-h-[108px] sm:min-h-[132px] py-5 sm:py-6 pr-2 border-b border-line-subtle transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:translate-x-1.5"
+            className="group flex items-center gap-4 sm:gap-5 min-h-[108px] sm:min-h-[132px] py-5 sm:py-6 pr-2 border-b border-line-subtle transition-transform duration-150 ease-out active:scale-[0.99] [@media(hover:hover)_and_(pointer:fine)]:sm:hover:translate-x-1.5"
           >
-            <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-line group-hover:border-line-interactive group-hover:bg-surface-hover rounded-[14px] sm:rounded-[18px] bg-surface text-ink group-hover:text-ink-display transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
+            <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-line group-hover:border-line-interactive group-hover:bg-surface-hover rounded-[14px] sm:rounded-[18px] bg-surface text-ink group-hover:text-ink-display transition-[background-color,border-color,color] duration-150 ease-out">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -171,7 +191,7 @@ export function ContactSection({ content }: ContactSectionProps) {
             </span>
 
             <ArrowUpRight
-              className="w-6 h-6 sm:w-7 sm:h-7 text-ink-muted group-hover:text-accent-hover transition-colors duration-150 shrink-0"
+              className="w-6 h-6 sm:w-7 sm:h-7 text-ink-muted transition-[transform,color] duration-150 ease-out group-hover:text-accent-hover [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 shrink-0"
               aria-hidden="true"
             />
           </a>
@@ -183,9 +203,9 @@ export function ContactSection({ content }: ContactSectionProps) {
               type="button"
               onClick={() => handleCopy('email', emailChannel.copyValue!)}
               aria-label={`${emailChannel.actionHint}: ${emailChannel.displayValue}`}
-              className="group flex items-center gap-4 sm:gap-5 text-left flex-1 min-w-0 cursor-pointer transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:hover:translate-x-1.5"
+              className="group flex items-center gap-4 sm:gap-5 text-left flex-1 min-w-0 cursor-pointer transition-transform duration-150 ease-out active:scale-[0.99] [@media(hover:hover)_and_(pointer:fine)]:sm:hover:translate-x-1.5"
             >
-              <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-line group-hover:border-line-interactive group-hover:bg-surface-hover rounded-[14px] sm:rounded-[18px] bg-surface text-ink group-hover:text-ink-display transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
+              <span className="w-12 h-12 sm:w-[66px] sm:h-[66px] grid place-items-center shrink-0 border border-line group-hover:border-line-interactive group-hover:bg-surface-hover rounded-[14px] sm:rounded-[18px] bg-surface text-ink group-hover:text-ink-display transition-[background-color,border-color,color] duration-150 ease-out">
                 <Mail className="w-6 h-6 sm:w-[32px] sm:h-[32px]" aria-hidden="true" />
               </span>
 
@@ -198,28 +218,47 @@ export function ContactSection({ content }: ContactSectionProps) {
                 </span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink-muted group-hover:text-ink transition-colors duration-150 shrink-0 pr-2">
-                {copiedId === 'email' ? (
-                  <>
-                    <Check className="w-5 h-5 text-status-success" aria-hidden="true" />
-                    <span className="text-status-success">{content.contact.copiedLabel}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4" aria-hidden="true" />
-                    <span className="hidden md:inline">{content.contact.copyLabel}</span>
-                  </>
-                )}
+              <span className="inline-flex items-center text-[14px] font-semibold text-ink-muted group-hover:text-ink transition-colors duration-150 shrink-0 pr-2">
+                <AnimatePresence mode="wait" initial={false}>
+                  {copiedId === 'email' ? (
+                    <motion.span
+                      key="email-copied"
+                      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+                      transition={{ duration: 0.15, ease: EASE_OUT_QUINT }}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <Check className="w-5 h-5 text-status-success" aria-hidden="true" />
+                      <span className="text-status-success">{content.contact.copiedLabel}</span>
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="email-copy"
+                      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+                      transition={{ duration: 0.15, ease: EASE_OUT_QUINT }}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <Copy className="w-4 h-4" aria-hidden="true" />
+                      <span className="hidden md:inline">{content.contact.copyLabel}</span>
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </span>
             </button>
 
             {emailChannel.href && (
               <a
                 href={emailChannel.href}
-                className="group inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] text-[14px] font-semibold text-ink-secondary hover:text-ink-display bg-surface hover:bg-surface-hover border border-line hover:border-line-interactive active:scale-[0.98] rounded-[12px] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 self-start sm:self-center"
+                className="group inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] text-[14px] font-semibold text-ink-secondary hover:text-ink-display bg-surface hover:bg-surface-hover border border-line hover:border-line-interactive active:scale-[0.97] rounded-[12px] transition-[transform,background-color,border-color,color] duration-150 ease-out whitespace-nowrap shrink-0 self-start sm:self-center"
               >
                 <span>{emailChannel.secondaryLinkLabel}</span>
-                <ArrowUpRight className="w-4 h-4 text-ink-muted transition-colors duration-150 group-hover:text-accent-hover" aria-hidden="true" />
+                <ArrowUpRight
+                  className="w-4 h-4 text-ink-muted transition-[transform,color] duration-150 ease-out group-hover:text-accent-hover [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
             )}
           </div>
@@ -231,7 +270,20 @@ export function ContactSection({ content }: ContactSectionProps) {
           aria-live="polite"
           className="text-status-success text-[15px] sm:text-[16px] font-medium min-h-[1.75em] mt-4"
         >
-          {copyStatus}
+          <AnimatePresence mode="wait" initial={false}>
+            {copyStatus && (
+              <motion.span
+                key={copyStatus}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                transition={{ duration: 0.15, ease: EASE_OUT_QUINT }}
+                className="inline-block"
+              >
+                {copyStatus}
+              </motion.span>
+            )}
+          </AnimatePresence>
         </p>
       </motion.div>
     </section>

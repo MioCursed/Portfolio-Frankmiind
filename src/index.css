@@ -55,22 +55,21 @@
     color: var(--color-ink-display);
   }
 
-  @media (max-width: 1023px) {
+  a,
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (pointer: fine) {
     html {
-      scroll-padding-top: 124px;
+      overscroll-behavior: none;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  @media (max-width: 1023px) {
     html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      scroll-padding-top: 124px;
     }
   }
 
@@ -83,5 +82,18 @@
   [aria-disabled="true"] {
     color: var(--color-ink-disabled);
     cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none;
+    transition: none;
   }
 }

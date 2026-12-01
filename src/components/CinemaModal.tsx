@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { VideoProject } from '../data/portfolioData';
+import { MODAL_ENTER, MODAL_EXIT } from '../utils/motionConfig';
 import { buildYoutubeEmbedUrl } from '../utils/portfolioUtils';
 
 interface CinemaModalProps {
@@ -16,9 +17,13 @@ export function CinemaModal({
   onClose,
 }: CinemaModalProps) {
   const prefersReducedMotion = useReducedMotion();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!project) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus({ preventScroll: true });
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
@@ -30,6 +35,7 @@ export function CinemaModal({
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      previouslyFocused?.focus?.({ preventScroll: true });
     };
   }, [project, onClose]);
 
@@ -43,21 +49,23 @@ export function CinemaModal({
           aria-modal="true"
           aria-labelledby="cinema-modal-title"
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
-          transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-overlay backdrop-blur-sm"
+          animate={{ opacity: 1, transition: MODAL_ENTER }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, transition: MODAL_EXIT }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-overlay backdrop-blur-sm overscroll-contain"
           onClick={onClose}
         >
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.2, ease: [0.2, 0.7, 0.2, 1] }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0, transition: MODAL_ENTER }}
+            exit={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.96, y: 6, transition: MODAL_EXIT }
+            }
             onClick={(e) => e.stopPropagation()}
             className={`w-full ${
               isVertical ? 'max-w-[430px]' : 'max-w-[1120px]'
-            } bg-surface-elevated border border-line rounded-[16px] p-3 sm:p-5 shadow-2xl`}
+            } bg-surface-elevated border border-line rounded-[16px] p-3 sm:p-5 shadow-2xl will-change-transform`}
           >
             <div className="flex items-center justify-between gap-4 pb-3.5 px-1">
               <div className="min-w-0">
@@ -85,10 +93,11 @@ export function CinemaModal({
               </div>
 
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label={closeAriaLabel}
-                className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border border-line bg-surface text-ink transition-all duration-150 hover:border-line-interactive hover:bg-surface-hover hover:text-ink-display active:scale-[0.97] cursor-pointer"
+                className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border border-line bg-surface text-ink transition-[transform,background-color,border-color,color] duration-150 ease-out hover:border-line-interactive hover:bg-surface-hover hover:text-ink-display active:scale-[0.97] cursor-pointer"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

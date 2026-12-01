@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Clock3, Timer, Wallet } from 'lucide-react';
 import { PortfolioContent } from '../data/portfolioData';
+import { SECTION_REVEAL, VIEWPORT_ONCE } from '../utils/motionConfig';
 import { formatBrasiliaTime } from '../utils/portfolioUtils';
 
 interface AboutSectionProps {
@@ -27,10 +28,10 @@ export function AboutSection({ content }: AboutSectionProps) {
       className="py-16 sm:py-20 lg:py-[108px] bg-canvas-alt border-t border-line-subtle"
     >
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
+        viewport={VIEWPORT_ONCE}
+        transition={SECTION_REVEAL}
         className="w-[min(1200px,calc(100%-34px))] sm:w-[min(1200px,calc(100%-72px))] xl:w-[min(1200px,calc(100%-104px))] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-9 sm:gap-11 lg:gap-[clamp(38px,5vw,82px)] items-stretch"
       >
         {/* Left Column: Signature Portrait Frame with edge-to-edge circular avatar */}
@@ -66,6 +67,10 @@ export function AboutSection({ content }: AboutSectionProps) {
                 {!avatarError ? (
                   <img
                     src={content.about.avatarSrc}
+                    width={212}
+                    height={212}
+                    loading="lazy"
+                    decoding="async"
                     alt={content.about.avatarAlt}
                     referrerPolicy="no-referrer"
                     onError={() => setAvatarError(true)}
@@ -180,14 +185,17 @@ function ToolCard({ vendor, name, iconSrc, iconAlt }: ToolCardProps) {
   const [iconFailed, setIconFailed] = useState(false);
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between sm:justify-start gap-3.5 sm:gap-4 p-4 sm:p-[18px] bg-transparent border border-line hover:border-line-strong rounded-[18px] min-h-[122px] sm:min-h-[112px] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] min-w-0">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between sm:justify-start gap-3.5 sm:gap-4 p-4 sm:p-[18px] bg-transparent border border-line hover:border-line-strong rounded-[18px] min-h-[122px] sm:min-h-[112px] transition-[border-color,transform] duration-150 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 min-w-0">
       {/* Transparent Adobe App Icon (-15% size, no background or frame border) */}
       <div className="w-[54px] h-[54px] sm:w-[68px] sm:h-[68px] shrink-0 flex items-center justify-center">
         {!iconFailed ? (
           <img
             src={iconSrc}
+            width={512}
+            height={512}
             alt={iconAlt}
             loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setIconFailed(true)}
             className="w-full h-full object-contain block"

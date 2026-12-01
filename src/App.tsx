@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { getPortfolioData, Locale, VideoProject } from './data/portfolioData';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -32,44 +33,38 @@ export default function App() {
       : null;
 
   return (
-    <div id="top" className="min-h-screen bg-canvas text-ink flex flex-col">
-      <Header
-        content={content}
-        locale={locale}
-        onToggleLocale={(nextLocale) => setLocale(nextLocale)}
-      />
-
-      <main className="flex-1">
-        <Hero
+    <MotionConfig reducedMotion="user">
+      <div id="top" className="min-h-screen bg-canvas text-ink flex flex-col">
+        <Header
           content={content}
-          featuredProject={featuredProject}
-          onOpenCinema={(project) => setActiveCinemaProjectId(project.id)}
+          locale={locale}
+          onToggleLocale={(nextLocale) => setLocale(nextLocale)}
         />
 
-        <ShortFormSection
-          content={content}
-          project={shortProject}
-          onOpenCinema={(selected) => setActiveCinemaProjectId(selected.id)}
+        <main className="flex-1">
+          <Hero
+            content={content}
+            featuredProject={featuredProject}
+            onOpenCinema={(project) => setActiveCinemaProjectId(project.id)}
+          />
+
+          <ShortFormSection content={content} project={shortProject} />
+
+          <LongFormSection content={content} projects={longProjects} />
+
+          <AboutSection content={content} />
+
+          <ContactSection content={content} />
+        </main>
+
+        <Footer content={content} />
+
+        <CinemaModal
+          project={activeCinemaProject}
+          closeAriaLabel={content.cinemaModalUI.closeAriaLabel}
+          onClose={() => setActiveCinemaProjectId(null)}
         />
-
-        <LongFormSection
-          content={content}
-          projects={longProjects}
-          onOpenCinema={(selected) => setActiveCinemaProjectId(selected.id)}
-        />
-
-        <AboutSection content={content} />
-
-        <ContactSection content={content} />
-      </main>
-
-      <Footer content={content} />
-
-      <CinemaModal
-        project={activeCinemaProject}
-        closeAriaLabel={content.cinemaModalUI.closeAriaLabel}
-        onClose={() => setActiveCinemaProjectId(null)}
-      />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }
