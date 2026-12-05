@@ -75,14 +75,6 @@ export function CinemaModal({
                     ·
                   </span>
                   <span>{project.channelName}</span>
-                  {project.note && (
-                    <>
-                      <span aria-hidden="true" className="mx-1.5">
-                        ·
-                      </span>
-                      <span>{project.note}</span>
-                    </>
-                  )}
                 </p>
                 <h3
                   id="cinema-modal-title"

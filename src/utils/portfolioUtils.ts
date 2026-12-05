@@ -1,6 +1,6 @@
-import { getPortfolioData, Locale, PORTFOLIO_DATA, VideoProject } from '../data/portfolioData';
+import { PORTFOLIO_DATA, VideoProject } from '../data/portfolioData';
 
-const BRASILIA_FORMATTER = new Intl.DateTimeFormat('en-US', {
+const LOCAL_TIME_FORMATTER = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Sao_Paulo',
   hour: '2-digit',
   minute: '2-digit',
@@ -8,8 +8,8 @@ const BRASILIA_FORMATTER = new Intl.DateTimeFormat('en-US', {
   hour12: false,
 });
 
-export function formatBrasiliaTime(date: Date = new Date()): string {
-  return BRASILIA_FORMATTER.format(date);
+export function formatLocalTime(date: Date = new Date()): string {
+  return LOCAL_TIME_FORMATTER.format(date);
 }
 
 export function buildYoutubeEmbedUrl(
@@ -39,27 +39,15 @@ export function buildYoutubeThumbnailUrl(
   return `https://i.ytimg.com/vi/${encodeURIComponent(cleanId)}/${quality}.jpg`;
 }
 
-export function findProjectById(id: string, locale: Locale = 'en-US'): VideoProject | undefined {
-  return getPortfolioData(locale).projects.find((project) => project.id === id);
+export function findProjectById(id: string): VideoProject | undefined {
+  return PORTFOLIO_DATA.projects.find((project) => project.id === id);
 }
 
 export function formatCopyFeedback(
   channelId: 'discord' | 'email',
   value: string,
-  succeeded: boolean,
-  locale: Locale = 'en-US'
+  succeeded: boolean
 ): string {
-  if (locale === 'pt-BR') {
-    if (!succeeded) {
-      return channelId === 'discord'
-        ? `Usuário do Discord: ${value}`
-        : `Endereço de e-mail: ${value}`;
-    }
-    return channelId === 'discord'
-      ? `Usuário do Discord "${value}" copiado para a área de transferência!`
-      : `E-mail "${value}" copiado para a área de transferência!`;
-  }
-
   if (!succeeded) {
     return channelId === 'discord'
       ? `Discord username: ${value}`

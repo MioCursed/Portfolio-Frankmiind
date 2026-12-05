@@ -42,7 +42,7 @@ export function ContactSection({ content }: ContactSectionProps) {
 
   const handleCopy = async (channelId: 'discord' | 'email', value: string) => {
     const ok = await copyTextToClipboard(value);
-    setCopyStatus(formatCopyFeedback(channelId, value, ok, content.locale));
+    setCopyStatus(formatCopyFeedback(channelId, value, ok));
     if (ok) {
       setCopiedId(channelId);
       window.setTimeout(() => {

@@ -37,6 +37,10 @@ export function Hero({ content, featuredProject, onOpenCinema }: HeroProps) {
             className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-5"
           >
             <p className="text-[14px] sm:text-[15px] font-medium text-ink-muted tracking-[0.01em]">
+              <span className="text-ink-display font-semibold">{content.brandName}</span>
+              <span aria-hidden="true" className="mx-2 text-ink-muted">
+                ·
+              </span>
               <span>@{content.fullHandle}</span>
               <span aria-hidden="true" className="mx-2 text-ink-muted">
                 ·
@@ -53,10 +57,11 @@ export function Hero({ content, featuredProject, onOpenCinema }: HeroProps) {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.34, delay: 0.06, ease: EASE_OUT_QUINT }}
-            className="font-display text-[clamp(40px,4.6vw,72px)] font-extrabold leading-[1.06] tracking-[-0.03em] text-ink-display mb-8 text-balance"
+            className="font-display text-[clamp(38px,4.2vw,64px)] font-extrabold leading-[1.06] tracking-[-0.03em] text-ink-display mb-8 text-balance"
           >
             {content.heroHeadlinePrefix}
             <span className="text-editorial">{content.heroHeadlineHighlight}</span>
+            {content.heroHeadlineSuffix}
             <span className="text-accent">.</span>
           </motion.h1>
 

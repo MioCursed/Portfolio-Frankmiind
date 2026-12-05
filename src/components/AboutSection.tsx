@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Clock3, Timer, Wallet } from 'lucide-react';
 import { PortfolioContent } from '../data/portfolioData';
 import { SECTION_REVEAL, VIEWPORT_ONCE } from '../utils/motionConfig';
-import { formatBrasiliaTime } from '../utils/portfolioUtils';
+import { formatLocalTime } from '../utils/portfolioUtils';
 
 interface AboutSectionProps {
   content: PortfolioContent;
@@ -11,11 +11,11 @@ interface AboutSectionProps {
 
 export function AboutSection({ content }: AboutSectionProps) {
   const prefersReducedMotion = useReducedMotion();
-  const [localTime, setLocalTime] = useState<string>(() => formatBrasiliaTime());
+  const [localTime, setLocalTime] = useState<string>(() => formatLocalTime());
   const [avatarError, setAvatarError] = useState(false);
 
   useEffect(() => {
-    const update = () => setLocalTime(formatBrasiliaTime());
+    const update = () => setLocalTime(formatLocalTime());
     update();
     const timer = window.setInterval(update, 1000);
     return () => window.clearInterval(timer);
@@ -37,7 +37,7 @@ export function AboutSection({ content }: AboutSectionProps) {
         {/* Left Column: Signature Portrait Frame with edge-to-edge circular avatar */}
         <div className="border border-line bg-surface p-2.5 rounded-[20px] sm:rounded-[24px] flex items-stretch min-w-0 shadow-[0_14px_36px_rgba(20,20,20,0.4)]">
           <div className="relative w-full min-h-[320px] sm:min-h-[380px] lg:min-h-[460px] rounded-[14px] sm:rounded-[16px] bg-chrome overflow-hidden flex flex-col items-center justify-center p-8 text-center">
-            {/* Architectural isometric cube lines echoing frankmiind.carrd.co */}
+            {/* Subtle isometric grid behind the portrait. */}
             <svg
               aria-hidden="true"
               className="absolute inset-0 w-full h-full text-ink-muted opacity-[0.10] pointer-events-none"
@@ -115,8 +115,36 @@ export function AboutSection({ content }: AboutSectionProps) {
 
           <div className="space-y-3 text-[16px] sm:text-[18px] leading-[1.65] text-ink-secondary max-w-[54ch]">
             <p className="text-ink font-medium">{content.about.bio}</p>
-            <p>{content.about.bioExtra}</p>
           </div>
+
+          {/* Client list: channel name + subscriber count, as social proof. */}
+          {content.about.clients.length > 0 && (
+            <div className="mt-8">
+              <h3 className="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.08em] text-ink-muted mb-3">
+                {content.about.clientsHeading}
+              </h3>
+              <ul className="border-t border-line-subtle">
+                {content.about.clients.map((client) => (
+                  <li key={client.id} className="border-b border-line-subtle">
+                    <a
+                      href={client.channelUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 py-3.5 transition-colors duration-150"
+                    >
+                      <span className="text-[17px] sm:text-[19px] font-bold tracking-[-0.02em] text-ink-display group-hover:text-accent-hover transition-colors duration-150">
+                        {client.name}
+                      </span>
+                      <span className="text-[14px] sm:text-[15px] text-ink-secondary whitespace-nowrap">
+                        <span className="font-semibold text-ink tabular-nums">{client.subscribers}</span>{' '}
+                        subscribers
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Software Cards with Adobe icons */}
           <div
@@ -134,7 +162,7 @@ export function AboutSection({ content }: AboutSectionProps) {
             ))}
           </div>
 
-          {/* 3-Column Metadata Strip with Delivery, Payment, and Live Brasília Time */}
+          {/* Delivery, payment and live local time */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
             {content.about.meta.map((item) => (
               <div
@@ -158,7 +186,7 @@ export function AboutSection({ content }: AboutSectionProps) {
             <div className="bg-surface border border-line p-4 sm:p-[19px_16px] rounded-[16px] min-w-0">
               <span className="flex items-center gap-1.5 text-[13px] sm:text-[14px] text-ink-muted mb-1.5">
                 <Clock3 className="w-3.5 h-3.5 text-editorial-gold shrink-0" aria-hidden="true" />
-                <span>{content.about.brasiliaTimeLabel}</span>
+                <span>{content.about.localTimeLabel}</span>
               </span>
               <time
                 id="local-time"

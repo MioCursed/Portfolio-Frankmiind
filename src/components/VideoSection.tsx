@@ -1,11 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import {
-  Captions,
-  Scissors,
-  Volume2,
-} from 'lucide-react';
-import { PortfolioContent, ShortFormHighlight, VideoProject } from '../data/portfolioData';
+import { PortfolioContent, VideoProject } from '../data/portfolioData';
 import { EASE_OUT_QUINT, SECTION_REVEAL, VIEWPORT_ONCE } from '../utils/motionConfig';
 import { buildYoutubeEmbedUrl, buildYoutubeThumbnailUrl } from '../utils/portfolioUtils';
 
@@ -82,30 +77,41 @@ function VideoThumbnailPlayer({ project, aspectClassName }: VideoThumbnailPlayer
   );
 }
 
-function HighlightIcon({ type }: { type: ShortFormHighlight['icon'] }) {
-  if (type === 'scissors') {
-    return <Scissors className="w-4 h-4 text-accent-hover" aria-hidden="true" />;
-  }
-  if (type === 'captions') {
-    return <Captions className="w-4 h-4 text-accent-hover" aria-hidden="true" />;
-  }
-  return <Volume2 className="w-4 h-4 text-accent-hover" aria-hidden="true" />;
+function SectionHeading({ id, text }: { id: string; text: string }) {
+  return (
+    <h2
+      id={id}
+      className="font-display text-[clamp(38px,5.2vw,80px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-display text-balance"
+    >
+      {text.endsWith('.') ? (
+        <>
+          {text.slice(0, -1)}
+          <span className="text-accent">.</span>
+        </>
+      ) : (
+        text
+      )}
+    </h2>
+  );
 }
 
 interface ShortFormSectionProps {
   content: PortfolioContent;
-  project: VideoProject;
+  projects: VideoProject[];
 }
 
-export function ShortFormSection({ content, project }: ShortFormSectionProps) {
+export function ShortFormSection({ content, projects }: ShortFormSectionProps) {
   const prefersReducedMotion = useReducedMotion();
-  const { shortFormBreakdown } = content;
+
+  if (projects.length === 0) {
+    return null;
+  }
 
   return (
     <section
       id="short"
       aria-labelledby="short-heading"
-      className="py-16 sm:py-20 lg:py-[104px] bg-canvas-alt border-t border-line-subtle"
+      className="py-16 sm:py-20 lg:py-[104px] bg-canvas border-t border-line-subtle"
     >
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -114,110 +120,41 @@ export function ShortFormSection({ content, project }: ShortFormSectionProps) {
         transition={SECTION_REVEAL}
         className="w-[min(1200px,calc(100%-34px))] sm:w-[min(1200px,calc(100%-72px))] xl:w-[min(1200px,calc(100%-104px))] mx-auto"
       >
-        {/* Section Header */}
         <div className="mb-8 sm:mb-11">
-          <div className="min-w-0">
-            <p className="text-[13px] sm:text-[14px] font-medium text-ink-muted mb-2">
-              <span className="text-editorial-gold font-semibold tracking-wide">
-                {project.formatBadge}
-              </span>
-              <span aria-hidden="true" className="mx-2 text-ink-muted">
-                ·
-              </span>
-              <span className="text-ink-secondary">{project.channelName}</span>
-            </p>
-            <h2
-              id="short-heading"
-              className="font-display text-[clamp(38px,5.2vw,80px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-display text-balance"
-            >
-              {project.sectionHeading.endsWith('.') ? (
-                <>
-                  {project.sectionHeading.slice(0, -1)}
-                  <span className="text-accent">.</span>
-                </>
-              ) : (
-                project.sectionHeading
-              )}
-            </h2>
-          </div>
+          <SectionHeading id="short-heading" text={content.shortFormUI.heading} />
         </div>
 
-        {/* Dedicated 9:16 Vertical Showcase + Human Editorial Notes */}
-        <div className="grid grid-cols-1 lg:grid-cols-[330px_minmax(0,1fr)] xl:grid-cols-[350px_minmax(0,1fr)] gap-7 lg:gap-10 items-center">
-          {/* Left Column: Authentic 9:16 Vertical Studio Frame */}
-          <figure className="m-0 bg-surface border border-line hover:border-line-interactive p-2.5 sm:p-3 rounded-[20px] sm:rounded-[24px] transition-[border-color,transform] duration-200 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 flex flex-col justify-between max-w-[350px] w-full mx-auto lg:mx-0 shadow-[0_16px_40px_rgba(0,0,0,0.6)]">
-            <VideoThumbnailPlayer project={project} aspectClassName="aspect-[9/16]" />
+        {/* Vertical players sit side by side so more Shorts can be added later. */}
+        <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-7">
+          {projects.map((project, index) => (
+            <motion.figure
+              key={project.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.3, delay: index * 0.05, ease: EASE_OUT_QUINT }}
+              className="m-0 bg-surface border border-line hover:border-line-interactive p-2.5 sm:p-3 rounded-[20px] sm:rounded-[24px] transition-[border-color,transform] duration-200 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 flex flex-col max-w-[350px] w-full mx-auto min-[520px]:mx-0 shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
+            >
+              <VideoThumbnailPlayer project={project} aspectClassName="aspect-[9/16]" />
 
-            <figcaption className="flex items-center pt-3.5 pb-1 px-1.5 text-[14px]">
-              <div className="flex items-center gap-2 min-w-0 truncate">
-                <span className="font-semibold text-ink truncate">{project.title}</span>
-                <span aria-hidden="true" className="text-ink-muted">
-                  ·
-                </span>
-                <a
-                  href={project.channelUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink-muted hover:text-accent active:text-accent-active underline-offset-4 hover:underline transition-colors duration-150 truncate"
-                >
-                  @frankmiind
-                </a>
-              </div>
-            </figcaption>
-          </figure>
-
-          {/* Right Column: Clean, Human-Authored Short-Form Card */}
-          <div className="bg-surface border border-line rounded-[20px] sm:rounded-[24px] p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
-            <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-[9px] bg-surface-elevated border border-line text-[12px] font-semibold text-ink-secondary mb-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-                <span>{shortFormBreakdown.eyebrow}</span>
-              </span>
-
-              <h3 className="font-display text-[clamp(24px,2.7vw,36px)] font-extrabold leading-[1.12] tracking-[-0.025em] text-ink-display mb-3 text-balance">
-                {shortFormBreakdown.headline.endsWith('.') ? (
-                  <>
-                    {shortFormBreakdown.headline.slice(0, -1)}
-                    <span className="text-accent">.</span>
-                  </>
-                ) : (
-                  shortFormBreakdown.headline
-                )}
-              </h3>
-
-              <p className="text-[15px] sm:text-[17px] leading-[1.6] text-ink-secondary max-w-[56ch] mb-7">
-                {shortFormBreakdown.summary}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
-                {shortFormBreakdown.highlights.map((item, idx) => (
-                  <motion.div
-                    key={item.index}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={VIEWPORT_ONCE}
-                    transition={{ duration: 0.26, delay: idx * 0.05, ease: EASE_OUT_QUINT }}
-                    className="bg-surface-elevated border border-line hover:border-line-strong rounded-[16px] p-4 sm:p-5 transition-[border-color,transform] duration-150 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5"
+              <figcaption className="flex items-center pt-3.5 pb-1 px-1.5 text-[14px]">
+                <div className="flex items-center gap-2 min-w-0 truncate">
+                  <span className="font-semibold text-ink truncate">{project.title}</span>
+                  <span aria-hidden="true" className="text-ink-muted">
+                    ·
+                  </span>
+                  <a
+                    href={project.channelUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink-muted hover:text-accent active:text-accent-active underline-offset-4 hover:underline transition-colors duration-150 truncate"
                   >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="w-8 h-8 rounded-[10px] bg-canvas border border-line grid place-items-center">
-                        <HighlightIcon type={item.icon} />
-                      </span>
-                      <span className="font-mono text-[12px] font-semibold text-accent">
-                        {item.index}
-                      </span>
-                    </div>
-                    <h4 className="font-display text-[16px] font-bold text-ink-display mb-1.5">
-                      {item.title}
-                    </h4>
-                    <p className="text-[13px] sm:text-[14px] leading-[1.5] text-ink-muted">
-                      {item.description}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </div>
+                    {project.channelName}
+                  </a>
+                </div>
+              </figcaption>
+            </motion.figure>
+          ))}
         </div>
       </motion.div>
     </section>
@@ -276,7 +213,7 @@ export function LongFormSection({ content, projects }: LongFormSectionProps) {
     <section
       id="long"
       aria-labelledby="long-heading"
-      className="py-16 sm:py-20 lg:py-[104px] bg-canvas border-t border-line-subtle"
+      className="py-16 sm:py-20 lg:py-[104px] bg-canvas-alt border-t border-line-subtle"
     >
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -287,19 +224,7 @@ export function LongFormSection({ content, projects }: LongFormSectionProps) {
       >
         {/* Section Header */}
         <div className="mb-8 sm:mb-11">
-          <h2
-            id="long-heading"
-            className="font-display text-[clamp(38px,5.2vw,80px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-display text-balance"
-          >
-            {longFormUI.heading.endsWith('.') ? (
-              <>
-                {longFormUI.heading.slice(0, -1)}
-                <span className="text-accent">.</span>
-              </>
-            ) : (
-              longFormUI.heading
-            )}
-          </h2>
+          <SectionHeading id="long-heading" text={longFormUI.heading} />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-8">

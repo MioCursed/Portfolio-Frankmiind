@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { Locale, PortfolioContent } from '../data/portfolioData';
-import { EASE_OUT_QUINT, SPRING_NAV } from '../utils/motionConfig';
+import { PortfolioContent } from '../data/portfolioData';
+import { SPRING_NAV } from '../utils/motionConfig';
 
 interface HeaderProps {
   content: PortfolioContent;
-  locale: Locale;
-  onToggleLocale: (nextLocale: Locale) => void;
 }
 
-export function Header({ content, locale, onToggleLocale }: HeaderProps) {
+export function Header({ content }: HeaderProps) {
   const [activeSection, setActiveSection] = useState<string>('home');
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -21,7 +19,7 @@ export function Header({ content, locale, onToggleLocale }: HeaderProps) {
   });
 
   useEffect(() => {
-    const sectionIds = ['home', 'short', 'long', 'about', 'contact'];
+    const sectionIds = ['home', 'long', 'short', 'about', 'contact'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -49,10 +47,6 @@ export function Header({ content, locale, onToggleLocale }: HeaderProps) {
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-
-  const nextLocale: Locale = locale === 'en-US' ? 'pt-BR' : 'en-US';
-  const shortCode = locale === 'en-US' ? 'EN' : 'BR';
-  const flagSrc = locale === 'en-US' ? '/assets/language-us.png' : '/assets/language-br.png';
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-chrome/95 backdrop-blur-xl">
@@ -106,42 +100,6 @@ export function Header({ content, locale, onToggleLocale }: HeaderProps) {
         </motion.nav>
 
         <div className="order-2 ml-auto flex shrink-0 items-center gap-2.5 sm:gap-3 lg:order-3">
-          <button
-            type="button"
-            onClick={() => onToggleLocale(nextLocale)}
-            aria-label={content.languageToggleAriaLabel}
-            title={content.languageToggleAriaLabel}
-            className="group relative inline-grid h-[38px] w-[52px] place-items-center overflow-hidden rounded-[10px] p-0 border-0 bg-transparent shadow-[0_4px_14px_rgba(0,0,0,0.45)] transition-transform duration-150 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.04] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer shrink-0"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={locale}
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
-                transition={{ duration: 0.15, ease: EASE_OUT_QUINT }}
-                className="relative grid h-full w-full place-items-center overflow-hidden rounded-[10px]"
-              >
-                <img
-                  src={flagSrc}
-                  width={512}
-                  height={512}
-                  decoding="async"
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full scale-[1.32] object-cover blur-[1.2px] brightness-[0.9] saturate-[1.1]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-black/15 transition-colors duration-150 group-hover:bg-black/5"
-                />
-                <span className="relative z-10 font-sans text-[13px] font-extrabold leading-none tracking-[0.03em] text-ink-display drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] select-none">
-                  {shortCode}
-                </span>
-              </motion.span>
-            </AnimatePresence>
-          </button>
-
           <a
             href="#contact"
             aria-current={activeSection === 'contact' ? 'true' : undefined}
