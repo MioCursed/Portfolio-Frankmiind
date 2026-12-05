@@ -73,7 +73,7 @@ test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays &
   assert.equal(removedMioVideo, undefined, 'Mio video must be completely removed');
 
   assert.match(PORTFOLIO_DATA.about.bio.join(' '), /gaming YouTubers/);
-  assert.match(PORTFOLIO_DATA.about.bio.join(' '), /past year/);
+  assert.match(PORTFOLIO_DATA.about.bio.join(' '), /1 year of experience editing videos for YouTubers/);
 
   assert.deepEqual(
     PORTFOLIO_DATA.about.meta.map((m) => ({ label: m.label, value: m.value })),

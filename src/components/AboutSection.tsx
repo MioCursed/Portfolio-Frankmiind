@@ -25,9 +25,9 @@ export function AboutSection({ content }: AboutSectionProps) {
     <Panel id="about" labelledBy="about-heading" widthClassName="max-w-[720px]" className="p-6 sm:p-10">
       <PanelHeading id="about-heading" text={about.heading} />
 
-      <div className="mx-auto mt-7 max-w-[54ch] space-y-3 text-center text-[16px] sm:text-[18px] leading-[1.6] text-ink-secondary">
+      <div className="mx-auto mt-7 max-w-[54ch] space-y-1 text-center text-[16px] sm:text-[18px] leading-[1.6] text-ink-secondary">
         {about.bio.map((line, index) => (
-          <p key={line} className={index === 0 ? 'font-semibold text-white' : undefined}>
+          <p key={line} className={index === 0 ? 'font-semibold text-white' : 'text-white'}>
             {line}
           </p>
         ))}

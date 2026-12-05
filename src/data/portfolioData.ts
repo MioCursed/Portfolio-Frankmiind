@@ -166,10 +166,10 @@ export const PORTFOLIO_DATA: PortfolioContent = {
     roleBadge: 'Video Editor',
     avatarSrc: '/assets/frankmiind-profile.jpg',
     avatarAlt: 'Frank (FrankMiind) portrait',
+    // Follows the lesson: who I am, years of experience, then the client list.
     bio: [
       "I'm Frank, a video editor for Roblox and gaming YouTubers.",
-      "For the past year I've been editing long-form videos for KamPlays and Fleexi.",
-      'I care about clean pacing, smooth flow and the small details that keep viewers watching until the end, and I turn feedback into better edits fast.',
+      'I have 1 year of experience editing videos for YouTubers.',
     ],
     clientsHeading: 'Clients',
     // Subscriber counts checked on 2026-12-05 (rounded, as YouTube shows them).
