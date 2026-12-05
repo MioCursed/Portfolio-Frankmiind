@@ -98,10 +98,35 @@
   }
 }
 
-/* Carrd-style isometric line pattern behind the page. */
+/* Carrd-style isometric line pattern behind the page.
+   A fixed layer drifts one tile toward the bottom-left and loops seamlessly. */
 .iso-backdrop {
+  position: relative;
+  isolation: isolate;
   background-color: #000;
+}
+
+.iso-backdrop::before {
+  content: "";
+  position: fixed;
+  /* One extra tile on the left and top so the loop never shows an edge. */
+  top: -278px;
+  left: 0;
+  right: -240px;
+  bottom: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='278' viewBox='0 0 240 278'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1.5'%3E%3Cpath d='M120 0L240 69.5V208.5L120 278L0 208.5V69.5Z'/%3E%3Cpath d='M120 0V139M120 139L240 208.5M120 139L0 208.5'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 240px 278px;
-  background-position: center top;
+  animation: iso-fall 18s linear infinite;
+  will-change: transform;
+}
+
+@keyframes iso-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-240px, 278px, 0);
+  }
 }

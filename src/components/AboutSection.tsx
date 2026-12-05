@@ -25,9 +25,11 @@ export function AboutSection({ content }: AboutSectionProps) {
     <Panel id="about" labelledBy="about-heading" widthClassName="max-w-[720px]" className="p-6 sm:p-10">
       <PanelHeading id="about-heading" text={about.heading} />
 
-      <div className="mx-auto mt-7 max-w-[52ch] space-y-1 text-center text-[16px] sm:text-[18px] font-semibold leading-[1.6] text-white">
-        {about.bio.map((line) => (
-          <p key={line}>{line}</p>
+      <div className="mx-auto mt-7 max-w-[54ch] space-y-3 text-center text-[16px] sm:text-[18px] leading-[1.6] text-ink-secondary">
+        {about.bio.map((line, index) => (
+          <p key={line} className={index === 0 ? 'font-semibold text-white' : undefined}>
+            {line}
+          </p>
         ))}
       </div>
 
@@ -63,18 +65,21 @@ export function AboutSection({ content }: AboutSectionProps) {
         {about.tools.map((tool) => (
           <li
             key={tool.id}
-            className="inline-flex items-center gap-2.5 rounded-full border-2 border-white/80 py-1.5 pl-1.5 pr-4"
+            className="flex h-[56px] items-center gap-3 rounded-[14px] border-2 border-white/80 bg-black pl-2.5 pr-5"
           >
             <img
               src={tool.iconSrc}
-              width={32}
-              height={32}
+              width={36}
+              height={36}
               loading="lazy"
               decoding="async"
               alt={tool.iconAlt}
-              className="h-8 w-8 object-contain"
+              className="block h-9 w-9 shrink-0 rounded-[8px] object-cover"
             />
-            <span className="text-[15px] font-bold text-white">{tool.name}</span>
+            <span className="flex flex-col leading-tight text-left">
+              <span className="text-[11px] font-medium text-ink-muted">{tool.vendor}</span>
+              <span className="text-[15px] font-bold text-white">{tool.name}</span>
+            </span>
           </li>
         ))}
       </ul>
