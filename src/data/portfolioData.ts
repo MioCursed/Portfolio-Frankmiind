@@ -95,7 +95,7 @@ export const PORTFOLIO_DATA: PortfolioContent = {
   brandName: 'Frank',
   fullHandle: 'FrankMiind',
   kickerRole: 'Video Editor',
-  heroTagline: 'I edit Roblox & gaming videos for YouTubers.',
+  heroTagline: 'I edit videos for gaming YouTubers.',
   heroPrimaryCta: { label: 'See Portfolio', href: '#long' },
   footerLinks: [
     { label: 'Home', href: '#home' },
@@ -168,7 +168,7 @@ export const PORTFOLIO_DATA: PortfolioContent = {
     avatarAlt: 'Frank (FrankMiind) portrait',
     // Follows the lesson: who I am, years of experience, then the client list.
     bio: [
-      "I'm Frank, a video editor for Roblox and gaming YouTubers.",
+      "I'm Frank, a video editor for gaming YouTubers.",
       'I have 1 year of experience editing videos for YouTubers.',
     ],
     clientsHeading: 'Clients',
