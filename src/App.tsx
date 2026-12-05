@@ -6,6 +6,7 @@ import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Connector } from './components/Layout';
 import { Footer } from './components/Footer';
+import { BackgroundCanvas } from './components/BackgroundCanvas';
 
 /**
  * Layout follows the Carrd page: one centered column of separate boxes,
@@ -19,6 +20,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div id="top" className="iso-backdrop min-h-screen text-ink">
+        <BackgroundCanvas />
         <main className="px-4 sm:px-8">
           <Hero content={content} />
           <Connector />
