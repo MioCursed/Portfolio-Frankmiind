@@ -19,8 +19,6 @@ test('portfolio is English-only and lists Long-Form before Shorts', () => {
   assert.equal(PORTFOLIO_DATA.locale, 'en-US');
   const json = JSON.stringify(PORTFOLIO_DATA);
   assert.doesNotMatch(json, /[ãõçáéíóú]|Brasília|Brasil|Sobre mim|Contato/i);
-  const navHrefs = PORTFOLIO_DATA.navItems.map((n) => n.href);
-  assert.ok(navHrefs.indexOf('#long') < navHrefs.indexOf('#short'));
   const footerHrefs = PORTFOLIO_DATA.footerLinks.map((n) => n.href);
   assert.ok(footerHrefs.indexOf('#long') < footerHrefs.indexOf('#short'));
   assert.equal(PORTFOLIO_DATA.heroPrimaryCta.href, '#long');
@@ -45,10 +43,15 @@ test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays &
   assert.equal(shortProject.sectionId, 'short');
   assert.equal(shortProject.aspectRatio, '9:16');
 
-  const heroKamPlaysProject = findProjectById('hero-kamplays');
-  assert.ok(heroKamPlaysProject, 'Hero KamPlays project must exist for Home section');
+  const heroKamPlaysProject = findProjectById('long-kamplays-eras');
+  assert.ok(heroKamPlaysProject, 'Featured KamPlays video must exist');
   assert.equal(heroKamPlaysProject.youtubeId, 'DLqeGHPN4PE');
-  assert.equal(heroKamPlaysProject.sectionId, 'hero');
+  assert.equal(heroKamPlaysProject.sectionId, 'long');
+  assert.equal(
+    PORTFOLIO_DATA.projects.find((p) => p.sectionId === 'long')?.id,
+    'long-kamplays-eras',
+    'Featured video is shown first in Long-Form'
+  );
   assert.equal(heroKamPlaysProject.watchUrl, 'https://www.youtube.com/watch?v=DLqeGHPN4PE&t=24s');
   assert.equal(heroKamPlaysProject.startSeconds, 24);
 
@@ -69,7 +72,8 @@ test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays &
   const removedMioVideo = PORTFOLIO_DATA.projects.find((p) => p.youtubeId === 'CRvtg6e2aKE');
   assert.equal(removedMioVideo, undefined, 'Mio video must be completely removed');
 
-  assert.match(PORTFOLIO_DATA.about.bio, /gaming YouTubers/);
+  assert.match(PORTFOLIO_DATA.about.bio.join(' '), /gaming YouTubers/);
+  assert.match(PORTFOLIO_DATA.about.bio.join(' '), /1 year of experience/);
 
   assert.deepEqual(
     PORTFOLIO_DATA.about.meta.map((m) => ({ label: m.label, value: m.value })),

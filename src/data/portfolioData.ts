@@ -3,8 +3,8 @@
 export type Locale = 'en-US';
 
 export interface VideoProject {
-  id: 'hero-kamplays' | 'short' | 'long-kamplays' | 'long-fleexi';
-  sectionId: 'hero' | 'short' | 'long';
+  id: 'long-kamplays-eras' | 'long-kamplays' | 'long-fleexi' | 'short';
+  sectionId: 'short' | 'long';
   aspectRatio: '9:16' | '16:9';
   formatBadge: string;
   title: string;
@@ -40,12 +40,14 @@ export interface Client {
 
 export interface ContactChannel {
   id: 'discord' | 'email' | 'twitter';
-  label: string;
+  /** Text on the big pill button. */
+  buttonLabel: string;
+  href: string;
   actionHint: string;
   displayValue: string;
   copyValue?: string;
-  href?: string;
-  secondaryLinkLabel?: string;
+  /** Shown before the copyable handle, e.g. "Discord:". */
+  copyPrefix?: string;
 }
 
 export interface NavItem {
@@ -58,24 +60,14 @@ export interface PortfolioContent {
   brandName: string;
   fullHandle: string;
   kickerRole: string;
-  heroHeadlinePrefix: string;
-  heroHeadlineHighlight: string;
-  heroHeadlineSuffix: string;
+  heroTagline: string;
   heroPrimaryCta: NavItem;
-  heroSecondaryCta: NavItem;
-  heroFeaturedBadge: string;
-  headerContactLabel: string;
-  navItems: NavItem[];
   footerLinks: NavItem[];
-  backToTopLabel: string;
   longFormUI: {
     heading: string;
   };
   shortFormUI: {
     heading: string;
-  };
-  cinemaModalUI: {
-    closeAriaLabel: string;
   };
   projects: VideoProject[];
   about: {
@@ -83,7 +75,7 @@ export interface PortfolioContent {
     roleBadge: string;
     avatarSrc: string;
     avatarAlt: string;
-    bio: string;
+    bio: string[];
     clientsHeading: string;
     clients: Client[];
     toolsAriaLabel: string;
@@ -94,8 +86,6 @@ export interface PortfolioContent {
   contact: {
     heading: string;
     intro: string;
-    copyLabel: string;
-    copiedLabel: string;
     channels: ContactChannel[];
   };
 }
@@ -105,39 +95,25 @@ export const PORTFOLIO_DATA: PortfolioContent = {
   brandName: 'Frank',
   fullHandle: 'FrankMiind',
   kickerRole: 'Video Editor',
-  heroHeadlinePrefix: 'I edit ',
-  heroHeadlineHighlight: 'Roblox & gaming',
-  heroHeadlineSuffix: ' videos for YouTubers',
-  heroPrimaryCta: { label: 'Watch my work', href: '#long' },
-  heroSecondaryCta: { label: "Let's work together", href: '#contact' },
-  heroFeaturedBadge: 'Featured edit',
-  headerContactLabel: 'Contact',
-  navItems: [
-    { label: 'Long-Form', href: '#long' },
-    { label: 'Shorts', href: '#short' },
-    { label: 'About', href: '#about' },
-  ],
+  heroTagline: 'I edit Roblox & gaming videos for YouTubers.',
+  heroPrimaryCta: { label: 'See Portfolio', href: '#long' },
   footerLinks: [
     { label: 'Home', href: '#home' },
-    { label: 'Long-Form', href: '#long' },
-    { label: 'Shorts', href: '#short' },
-    { label: 'About', href: '#about' },
+    { label: 'Long', href: '#long' },
+    { label: 'Short', href: '#short' },
+    { label: 'About Me', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
-  backToTopLabel: 'Back to top',
   longFormUI: {
-    heading: 'Long-Form.',
+    heading: 'Long-Form',
   },
   shortFormUI: {
-    heading: 'Shorts.',
-  },
-  cinemaModalUI: {
-    closeAriaLabel: 'Close video',
+    heading: 'Short-Form',
   },
   projects: [
     {
-      id: 'hero-kamplays',
-      sectionId: 'hero',
+      id: 'long-kamplays-eras',
+      sectionId: 'long',
       aspectRatio: '16:9',
       formatBadge: 'YouTube Video',
       title: 'Every Era of Roblox Flight Simulators',
@@ -186,11 +162,14 @@ export const PORTFOLIO_DATA: PortfolioContent = {
     },
   ],
   about: {
-    heading: 'About Me.',
+    heading: 'About Me',
     roleBadge: 'Video Editor',
     avatarSrc: '/assets/frankmiind-profile.jpg',
     avatarAlt: 'Frank (FrankMiind) portrait',
-    bio: "I'm Frank, a video editor for gaming YouTubers. I focus on tight pacing, clean captions and sound design that keeps viewers watching until the end.",
+    bio: [
+      "I'm Frank, a video editor for gaming YouTubers.",
+      'I have 1 year of experience editing for YouTubers.',
+    ],
     clientsHeading: 'Clients',
     // Subscriber counts checked on 2026-12-05 (rounded, as YouTube shows them).
     clients: [
@@ -231,35 +210,33 @@ export const PORTFOLIO_DATA: PortfolioContent = {
     localTimeLabel: 'My time (UTC−3)',
   },
   contact: {
-    heading: "Let's work together.",
+    heading: "Let's work together",
     intro: 'Send me a message and tell me about your next video.',
-    copyLabel: 'Copy',
-    copiedLabel: 'Copied',
     channels: [
       {
-        id: 'discord',
-        label: 'Discord · click to copy username',
-        actionHint: 'Copy username',
-        displayValue: 'frankmiind',
-        copyValue: 'frankmiind',
-        href: 'https://discord.com/users/1310385192732463126',
-        secondaryLinkLabel: 'Open Discord profile',
-      },
-      {
         id: 'twitter',
-        label: 'Twitter / X · open profile',
+        buttonLabel: 'Twitter',
+        href: 'https://x.com/FrankMiind',
         actionHint: 'Visit @FrankMiind',
         displayValue: '@FrankMiind',
-        href: 'https://x.com/FrankMiind',
+      },
+      {
+        id: 'discord',
+        buttonLabel: 'Discord',
+        href: 'https://discord.com/users/1310385192732463126',
+        actionHint: 'Copy Discord username',
+        displayValue: 'frankmiind',
+        copyValue: 'frankmiind',
+        copyPrefix: 'Discord:',
       },
       {
         id: 'email',
-        label: 'Email · click to copy address',
+        buttonLabel: 'Email',
+        href: 'mailto:frankcontactofficial@gmail.com',
         actionHint: 'Copy email',
         displayValue: 'frankcontactofficial@gmail.com',
         copyValue: 'frankcontactofficial@gmail.com',
-        href: 'mailto:frankcontactofficial@gmail.com',
-        secondaryLinkLabel: 'Send email',
+        copyPrefix: 'Email:',
       },
     ],
   },

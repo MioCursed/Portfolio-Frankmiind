@@ -44,7 +44,7 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 24px;
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -69,7 +69,7 @@
 
   @media (max-width: 1023px) {
     html {
-      scroll-padding-top: 124px;
+      scroll-padding-top: 24px;
     }
   }
 
@@ -96,4 +96,12 @@
     animation: none;
     transition: none;
   }
+}
+
+/* Carrd-style isometric line pattern behind the page. */
+.iso-backdrop {
+  background-color: #000;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='278' viewBox='0 0 240 278'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1.5'%3E%3Cpath d='M120 0L240 69.5V208.5L120 278L0 208.5V69.5Z'/%3E%3Cpath d='M120 0V139M120 139L240 208.5M120 139L0 208.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 240px 278px;
+  background-position: center top;
 }
