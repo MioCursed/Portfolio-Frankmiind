@@ -44,7 +44,7 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 24px;
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -69,7 +69,7 @@
 
   @media (max-width: 1023px) {
     html {
-      scroll-padding-top: 124px;
+      scroll-padding-top: 24px;
     }
   }
 
@@ -96,4 +96,12 @@
     animation: none;
     transition: none;
   }
+}
+
+/* Carrd-style page backdrop. The moving isometric pattern is drawn on a
+   canvas by BackgroundCanvas (sub-pixel smooth even at slow speeds). */
+.iso-backdrop {
+  position: relative;
+  isolation: isolate;
+  background-color: #000;
 }

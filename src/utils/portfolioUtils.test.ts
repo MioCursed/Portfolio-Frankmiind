@@ -1,21 +1,36 @@
 import { existsSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getPortfolioData, PORTFOLIO_DATA } from '../data/portfolioData';
+import { PORTFOLIO_DATA } from '../data/portfolioData';
 import {
   buildYoutubeEmbedUrl,
   buildYoutubeThumbnailUrl,
   findProjectById,
-  formatBrasiliaTime,
+  formatLocalTime,
   formatCopyFeedback,
 } from './portfolioUtils';
 
-test('both locales use the requested portrait asset from public assets', () => {
-  const avatarSrc = '/assets/frankmiind-profile.jpg';
-
-  assert.equal(getPortfolioData('en-US').about.avatarSrc, avatarSrc);
-  assert.equal(getPortfolioData('pt-BR').about.avatarSrc, avatarSrc);
+test('portrait asset exists in public assets', () => {
+  assert.equal(PORTFOLIO_DATA.about.avatarSrc, '/assets/frankmiind-profile.jpg');
   assert.ok(existsSync(new URL('../../public/assets/frankmiind-profile.jpg', import.meta.url)));
+});
+
+test('portfolio is English-only and lists Long-Form before Shorts', () => {
+  assert.equal(PORTFOLIO_DATA.locale, 'en-US');
+  const json = JSON.stringify(PORTFOLIO_DATA);
+  assert.doesNotMatch(json, /[ãõçáéíóú]|Brasília|Brasil|Sobre mim|Contato/i);
+  const footerHrefs = PORTFOLIO_DATA.footerLinks.map((n) => n.href);
+  assert.ok(footerHrefs.indexOf('#long') < footerHrefs.indexOf('#short'));
+  assert.equal(PORTFOLIO_DATA.heroPrimaryCta.href, '#long');
+});
+
+test('client list has a name, channel link and subscriber count for each client', () => {
+  assert.ok(PORTFOLIO_DATA.about.clients.length > 0);
+  for (const client of PORTFOLIO_DATA.about.clients) {
+    assert.ok(client.name);
+    assert.match(client.channelUrl, /^https:\/\/www\.youtube\.com\/@/);
+    assert.match(client.subscribers, /^\d+(\.\d+)?[KM]?$/);
+  }
 });
 
 test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays & Fleexi), human-written copy, and removes Mio video', () => {
@@ -28,10 +43,15 @@ test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays &
   assert.equal(shortProject.sectionId, 'short');
   assert.equal(shortProject.aspectRatio, '9:16');
 
-  const heroKamPlaysProject = findProjectById('hero-kamplays');
-  assert.ok(heroKamPlaysProject, 'Hero KamPlays project must exist for Home section');
+  const heroKamPlaysProject = findProjectById('long-kamplays-eras');
+  assert.ok(heroKamPlaysProject, 'Featured KamPlays video must exist');
   assert.equal(heroKamPlaysProject.youtubeId, 'DLqeGHPN4PE');
-  assert.equal(heroKamPlaysProject.sectionId, 'hero');
+  assert.equal(heroKamPlaysProject.sectionId, 'long');
+  assert.equal(
+    PORTFOLIO_DATA.projects.find((p) => p.sectionId === 'long')?.id,
+    'long-kamplays-eras',
+    'Featured video is shown first in Long-Form'
+  );
   assert.equal(heroKamPlaysProject.watchUrl, 'https://www.youtube.com/watch?v=DLqeGHPN4PE&t=24s');
   assert.equal(heroKamPlaysProject.startSeconds, 24);
 
@@ -52,11 +72,8 @@ test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays &
   const removedMioVideo = PORTFOLIO_DATA.projects.find((p) => p.youtubeId === 'CRvtg6e2aKE');
   assert.equal(removedMioVideo, undefined, 'Mio video must be completely removed');
 
-  assert.equal(PORTFOLIO_DATA.shortFormBreakdown.highlights.length, 3);
-
-  assert.doesNotMatch(PORTFOLIO_DATA.about.bio, /18/);
-  assert.match(PORTFOLIO_DATA.about.bio, /attention to detail/);
-  assert.match(PORTFOLIO_DATA.about.bioExtra, /creator's vision/);
+  assert.match(PORTFOLIO_DATA.about.bio.join(' '), /gaming YouTubers/);
+  assert.match(PORTFOLIO_DATA.about.bio.join(' '), /1 year of experience editing videos for YouTubers/);
 
   assert.deepEqual(
     PORTFOLIO_DATA.about.meta.map((m) => ({ label: m.label, value: m.value })),
@@ -93,21 +110,6 @@ test('portfolio data includes 9:16 Short-Form, both Long-Form videos (KamPlays &
   assert.equal(email.href, 'mailto:frankcontactofficial@gmail.com');
 });
 
-test('pt-BR localization provides full Portuguese content across sections', () => {
-  const pt = getPortfolioData('pt-BR');
-  assert.equal(pt.locale, 'pt-BR');
-  assert.equal(pt.about.heading, 'Sobre mim.');
-  assert.doesNotMatch(pt.about.bio, /18/);
-  assert.deepEqual(
-    pt.about.meta.map((m) => ({ label: m.label, value: m.value })),
-    [
-      { label: 'Entrega', value: '1 a 2 dias' },
-      { label: 'Pagamento', value: 'Wise' },
-    ]
-  );
-  assert.equal(pt.contact.heading, 'Contato.');
-});
-
 test('buildYoutubeEmbedUrl and buildYoutubeThumbnailUrl generate valid URLs', () => {
   const url = buildYoutubeEmbedUrl('Q4cHxJKnKKM', false);
   assert.equal(
@@ -125,22 +127,18 @@ test('buildYoutubeEmbedUrl and buildYoutubeThumbnailUrl generate valid URLs', ()
   assert.equal(thumbUrl, 'https://i.ytimg.com/vi/vJFt1ySW4yQ/hqdefault.jpg');
 });
 
-test('formatBrasiliaTime formats UTC timestamp into America/Sao_Paulo 24h clock', () => {
+test('formatLocalTime formats UTC timestamp into America/Sao_Paulo 24h clock', () => {
   const sample = new Date('2026-10-23T15:05:09.000Z');
-  assert.equal(formatBrasiliaTime(sample), '12:05:09');
+  assert.equal(formatLocalTime(sample), '12:05:09');
 });
 
-test('formatCopyFeedback returns clear accessible status strings in en-US and pt-BR', () => {
+test('formatCopyFeedback returns clear accessible status strings', () => {
   assert.equal(
-    formatCopyFeedback('discord', 'frankmiind', true, 'en-US'),
+    formatCopyFeedback('discord', 'frankmiind', true),
     'Discord username "frankmiind" copied to clipboard!'
   );
   assert.equal(
-    formatCopyFeedback('email', 'frankcontactofficial@gmail.com', false, 'en-US'),
+    formatCopyFeedback('email', 'frankcontactofficial@gmail.com', false),
     'Email address: frankcontactofficial@gmail.com'
-  );
-  assert.equal(
-    formatCopyFeedback('discord', 'frankmiind', true, 'pt-BR'),
-    'Usuário do Discord "frankmiind" copiado para a área de transferência!'
   );
 });
